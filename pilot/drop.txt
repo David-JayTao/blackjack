@@ -1,0 +1,2 @@
+shoe_empty,twelve,41510089
+shoe_empty,same,41910443

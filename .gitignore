@@ -1,0 +1,13 @@
+__pycache__/
+.vscode/
+__MACOSX/
+*.zip
+2026*.pdf
+/sim
+/extra
+/regression/*
+!/regression/*.csv
+!/regression/*.log
+!/regression/drop.txt
+info.txt
+
