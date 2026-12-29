@@ -11,3 +11,4 @@ __MACOSX/
 !/regression/drop.txt
 info.txt
 
+.venv/
