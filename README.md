@@ -1,10 +1,53 @@
 # BlackJack 六人平均名次优化
 
-**当前参赛策略是 Flex。** 第四轮锁定联赛保留 591 组有效配对，蒸馏树相对 Flex 的平均名次差为 −0.0100，95% 区间为 [−0.0252, +0.0049]，未达到预注册替换条件。见[第四轮结论](round4/README.md)、[第三轮结论](round3/README.md)和[通用打包工具](BlackJack_Flex_Kit.zip)。
+这个项目为课程 BlackJack 瑞士轮比赛优化平均名次。本届每桌六人、六副牌、guard 60、100 手，每位初始 1000 筹码。正式规则见[比赛指南](Guide.pdf)，公共引擎见 [blackjack.py](blackjack.py)。
 
-从仓库根目录运行 `python -m round4.pack`，按提示填写本人资料即可生成 Flex 参赛 ZIP。仓库包括第三、四轮的代码、评测明细、模型权重与可恢复检查点。第四轮训练分片可用 `python -m round4.restore_data` 解包并校验。早期实验见[一页结论](结论.md)、[111](candidate/player.py)和[原始 M4](pilot/player.py)。
+**正式推荐 Flex，提交入口在 [submission](submission/)。** 第五轮把原三模型直接部署为 Torch 版 Flex-MLP，完成了 16,800 状态的数值对齐、六席同步回放和独立赛程。在 1,156 组有效瑞士轮里，Flex-MLP 比 Flex 好 0.0055 名，95% 区间 [−0.0171, +0.0062]，未达到替换条件。可独立部署的 [Flex-MLP](round5/agents/FlexMLP/)和其他神经候选保留作为对照。
 
-本仓库按[本届指南](Guide.pdf)使用六人、六副、guard 60、100 手和初始 1000。原 competition.py 仅作八人示例。
+## 提交包与一键测试
+
+在仓库根目录使用 Python 3.12，按提示输入本人资料。输出到本地 `local_submission/`。同名文件存在时，指定新的 `--out` 目录。
+
+```bash
+python -m round5.package
+python -m round5.clean
+```
+
+第一条生成默认 Flex 的正式 ZIP，第二条用临时身份打包并在原版引擎连续跑 50 局。若要同样验收已经生成的个人包，运行 `python -m round5.clean --archive 个人包路径.zip`。需要神经候选时可显式指定 `--variant FlexMLP`。个人包、本人信息与本地生成数据由 Git 忽略。
+
+## 比较与训练
+
+离线复现环境是 WSL Ubuntu、GCC 15.2、Python 3.12、NumPy 2.6 和 CPU Torch 2.16。训练用 Python 3.11、CUDA 12.8、PyTorch 2.11 与一张 RTX 4060，也可用 CPU。出图另需 Matplotlib。从仓库根目录运行以下命令。
+
+```bash
+bash round5/quick.sh verify    # 构建、模型转换对齐、六席回放与 50 局验收
+bash round5/quick.sh dev       # 24 桌型配对快速横评
+bash round5/quick.sh final     # 校验锁定哈希并重跑瑞士轮
+bash round5/quick.sh collect   # 重生成训练与验证分片，可续跑
+python -m round5.fit --seed 17
+python -m round5.fit --seed 43
+python -m round5.export Iter Blend
+```
+
+在**独立副本**执行重训，归档的权重、终局结果和校验哈希对应该次锁定的模型。继续训练时保留检查点，增大 `--epochs` 即可。原始三个教师可从[第三轮复现入口](round3/reproduce.sh)重训。额外的 960 对官方原生牌使用 `BJ_NATIVE_SEED=1331000000 bash round5/native.sh official_holdout 960 Flex FlexMLP Blend Ensemble Lite`。
+
+## 仓库导航
+
+| 位置 | 用途 |
+|---|---|
+| [submission/](submission/) | 唯一默认比赛入口、依赖、模型资源和资料模板 |
+| [round5/](round5/) | 神经网络导出、模拟器、训练、统计、验证和打包 |
+| [round5/results/](round5/results/) | 本轮成对原始记录、训练日志、图、失败编号与锁定哈希 |
+| [round5/models/](round5/models/) | 两个续训模型和含优化器状态的检查点 |
+| [round4/](round4/) | 更早的续跑与蒸馏试验，已归档分片可用 `python -m round4.restore_data` 校验 |
+| [round3/](round3/) | MLP、Double DQN、PPO、Lite、Flex 的训练、权重与历史评测 |
+| [candidate/](candidate/) 与 [pilot/](pilot/) | 111 与原型 M4 |
+| [dev/](dev/)、[blind/](blind/)、[official/](official/) 与 [regression/](regression/) | 首轮开发、盲测、验收和回归结果 |
+| [docs/](docs/) | 数学推导、结果解读和个人讲解 |
+
+历史路径从规则 M4 到表格策略 111，再到反事实 MLP、Lite 蒸馏和 Flex 回退。第五轮补齐了直接运行神经网络的部署与独立横评。下一步若有更多真实策略样本，可重点验证学习型对手密集桌及尾部风险。现有结论基于人工对手池。本轮无可用组员文件参与评测，均值优势尚不足以换包。
+
+建议先看[一页讲解](docs/从零理解最终策略.md)，再看[完整研究报告](docs/final_report.md)、[锁定统计](round5/results/league_final.summary.csv)、[运行入口](submission/player.py)。早期原型与复现细节仍保留在下节。
 
 ## 首轮 111 与 M4 的使用及复现
 
