@@ -3,4 +3,9 @@
 *.gz binary
 /round3/** -text
 /round4/** -text
+/round5/** -text
+/submission/** -text
+*.pt binary
+*.net binary
+*.png binary
 
