@@ -1,0 +1,24 @@
+{
+  "states": 16800,
+  "numpy_cpp": {
+    "max_abs": 4.76837158203125e-07,
+    "mean_abs": 7.500222665157708e-09
+  },
+  "torch_cpp": {
+    "max_abs": 4.470348358154297e-07,
+    "mean_abs": 8.272523999153236e-09
+  },
+  "ordered_torch_cpp": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0
+  },
+  "numpy_torch": {
+    "max_abs": 4.76837158203125e-07,
+    "mean_abs": 7.973885551848525e-09
+  },
+  "numpy_action_agreement": 1.0,
+  "torch_fast_agreement": 1.0,
+  "production_bet_agreement": 1.0,
+  "near_tie_states": 3,
+  "min_top2_gap": 3.175809979438782e-07
+}

@@ -1,0 +1,33 @@
+case,seed,group,arm,final_rank,hand,balance_before,bet,visible_previous_bets,actions,balance_after
+improvement,1331000258,18,Flex,6,93,1008,1,20 26 20 32 52,Continue Stand,1007
+improvement,1331000258,18,Flex,6,94,1007,1,40 52 40 16 104,Continue Stand,1008
+improvement,1331000258,18,Flex,6,95,1008,1,80 104 80 32 167,Continue Stand,1009
+improvement,1331000258,18,Flex,6,96,1009,1,160 204 20 16 13,Continue Stand,1008
+improvement,1331000258,18,Flex,6,97,1008,1,20 13 20 16 13,,1007
+improvement,1331000258,18,Flex,6,98,1007,1,40 26 20 16 13,Continue Stand,1006
+improvement,1331000258,18,Flex,6,99,1006,255,80 52 40 32 26,Continue Stand,751
+improvement,1331000258,18,Flex,6,100,751,488,160 104 80 16 13,Continue Hit Hit,263
+improvement,1331000258,18,FlexMLP,1,93,1008,1,20 26 20 32 52,Continue Stand,1007
+improvement,1331000258,18,FlexMLP,1,94,1007,1,40 52 40 16 104,Continue Stand,1008
+improvement,1331000258,18,FlexMLP,1,95,1008,1,80 104 80 32 167,Continue Stand,1009
+improvement,1331000258,18,FlexMLP,1,96,1009,99,160 204 20 16 13,Continue Hit Stand,1009
+improvement,1331000258,18,FlexMLP,1,97,1009,55,20 13 20 16 13,Continue Stand,1064
+improvement,1331000258,18,FlexMLP,1,98,1064,82,40 26 20 16 26,Continue Hit Stand,982
+improvement,1331000258,18,FlexMLP,1,99,982,305,20 13 20 16 13,,677
+improvement,1331000258,18,FlexMLP,1,100,677,675,40 26 40 32 26,Continue Stand,1352
+regression,1331000109,13,Flex,1,93,1023,13,1 1 1 1 1,Continue Hit Hit Stand,1023
+regression,1331000109,13,Flex,1,94,1023,106,25 12 22 19 30,Continue Stand,1129
+regression,1331000109,13,Flex,1,95,1129,1,1 91 1 1 1,Continue Stand,1130
+regression,1331000109,13,Flex,1,96,1130,1,1 1 1 1 1,Continue Stand,1131
+regression,1331000109,13,Flex,1,97,1131,1,185 1 176 153 119,Continue Stand,1132
+regression,1331000109,13,Flex,1,98,1132,1,1 1 20 1 1,Double,1130
+regression,1331000109,13,Flex,1,99,1130,276,1 1 1 252 1,Continue Hit Hit Hit,854
+regression,1331000109,13,Flex,1,100,854,852,232 279 1 483 232,Continue Hit Stand,1706
+regression,1331000109,13,FlexMLP,6,93,1023,13,1 1 1 1 1,Continue Hit Hit Stand,1023
+regression,1331000109,13,FlexMLP,6,94,1023,106,25 12 22 19 30,Continue Stand,1129
+regression,1331000109,13,FlexMLP,6,95,1129,1,1 91 1 1 1,Continue Stand,1130
+regression,1331000109,13,FlexMLP,6,96,1130,1,1 1 1 1 1,Continue Stand,1131
+regression,1331000109,13,FlexMLP,6,97,1131,1,185 1 176 153 119,Continue Stand,1132
+regression,1331000109,13,FlexMLP,6,98,1132,295,1 1 20 1 1,Double,542
+regression,1331000109,13,FlexMLP,6,99,542,538,1 1 1 252 1,Continue Hit Hit Hit,4
+regression,1331000109,13,FlexMLP,6,100,4,1,232 1 1 483 1,Surrender,4

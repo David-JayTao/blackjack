@@ -1,0 +1,69 @@
+{
+  "default": "Flex",
+  "reference": "Flex",
+  "candidates": {
+    "FlexMLP": {
+      "rank": 3.19665915,
+      "rank_delta": -0.00546687,
+      "rank_ci": [
+        -0.01706388,
+        0.00618507
+      ],
+      "win": 0.17036616,
+      "win_delta": 0.01160798,
+      "win_ci": [
+        -0.01687633,
+        0.03954583
+      ],
+      "pressure": {
+        "volatile": 0.01007042,
+        "unseen": -0.00594595,
+        "Flex-heavy": -0.01810811,
+        "independent": 0.00514493
+      },
+      "eligible": false
+    },
+    "Blend": {
+      "rank": 3.19485035,
+      "rank_delta": -0.00727568,
+      "rank_ci": [
+        -0.01846795,
+        0.00429521
+      ],
+      "win": 0.14775063,
+      "win_delta": -0.01100755,
+      "win_ci": [
+        -0.03862,
+        0.0168755
+      ],
+      "pressure": {
+        "volatile": 0.00070423,
+        "unseen": -0.00087838,
+        "Flex-heavy": 0.00114865,
+        "independent": -0.00572464
+      },
+      "eligible": false
+    },
+    "Ensemble": {
+      "rank": 3.19591784,
+      "rank_delta": -0.00620819,
+      "rank_ci": [
+        -0.01703684,
+        0.00476324
+      ],
+      "win": 0.15891471,
+      "win_delta": 0.00015652,
+      "win_ci": [
+        -0.02768536,
+        0.02689077
+      ],
+      "pressure": {
+        "volatile": -0.01056338,
+        "unseen": 0.00283784,
+        "Flex-heavy": -0.01472973,
+        "independent": 0.00586957
+      },
+      "eligible": false
+    }
+  }
+}
