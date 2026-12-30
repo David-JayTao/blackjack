@@ -1,0 +1,44 @@
+Workspace retained at /tmp/tmp.yxBDcaMekj
+blackjack.py: OK
+candidate/player.py: OK
+demo.py: OK
+lock.sha256: OK
+pilot/check_official.py: OK
+pilot/pilot.cpp: OK
+pilot/player.py: OK
+pilot/replay.py: OK
+research.cpp: OK
+terminal.hpp: OK
+train/policy.txt: OK
+In file included from round4/../round3/build/env.hpp:2,
+                 from round4/../round3/engine.hpp:1,
+                 from round4/../round3/policies.hpp:1,
+                 from round4/experiment.cpp:1:
+round4/../round3/build/../../pilot/pilot.cpp: In function ‘int original_main(int, char**)’:
+round4/../round3/build/../../pilot/pilot.cpp:285:1: warning: control reaches end of non-void function [-Wreturn-type]
+  285 | }
+      | ^
+In file included from round4/../round3/build/env.hpp:2,
+                 from round4/../round3/engine.hpp:1,
+                 from round4/../round3/policies.hpp:1,
+                 from round4/experiment.cpp:1:
+round4/../round3/build/../../pilot/pilot.cpp: In function ‘int original_main(int, char**)’:
+round4/../round3/build/../../pilot/pilot.cpp:285:1: warning: control reaches end of non-void function [-Wreturn-type]
+  285 | }
+      | ^
+player.py: OK
+requirements.txt: OK
+rank.json: OK
+PASS 180 streams, 18,000 hands, all six seats.
+flex
+已生成并校验 flex /tmp/tmp9tefuj6b/YanZheng.zip
+请核对包中的 info.txt，提交这个以拼音命名的 ZIP。程序没有联网或发送文件。
+PASS 50 games, six reused agents, all positions, no ledger drift
+lite
+已生成并校验 flex /tmp/tmp07umh8ac/YanZheng.zip
+请核对包中的 info.txt，提交这个以拼音命名的 ZIP。程序没有联网或发送文件。
+PASS 50 games, six reused agents, all positions, no ledger drift
+tree
+已生成并校验 flex /tmp/tmpyx6cw7po/YanZheng.zip
+请核对包中的 info.txt，提交这个以拼音命名的 ZIP。程序没有联网或发送文件。
+PASS 50 games, six reused agents, all positions, no ledger drift

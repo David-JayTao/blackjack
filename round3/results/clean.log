@@ -1,0 +1,6 @@
+flex
+PASS 50 complete games, 6 reused instances, 6/6 positions per instance, 0 ledger mismatches.
+PASS relative import, model loading from a foreign cwd, ZIP, leading zeroes, no overwrite.
+lite
+PASS 50 complete games, 6 reused instances, 6/6 positions per instance, 0 ledger mismatches.
+PASS relative import, model loading from a foreign cwd, ZIP, leading zeroes, no overwrite.

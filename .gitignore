@@ -12,3 +12,7 @@ __MACOSX/
 info.txt
 
 .venv/
+/round3/build/
+/round3/data/
+/round4/build/
+/round4/data/

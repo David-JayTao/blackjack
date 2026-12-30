@@ -1,0 +1,55 @@
+blackjack.py: OK
+candidate/player.py: OK
+demo.py: OK
+lock.sha256: OK
+pilot/check_official.py: OK
+pilot/pilot.cpp: OK
+pilot/player.py: OK
+pilot/replay.py: OK
+research.cpp: OK
+terminal.hpp: OK
+train/policy.txt: OK
+round3/agents/lite/player.py: OK
+round3/agents/lite/rank.json: OK
+round3/policies.hpp: OK
+round3/targets.hpp: OK
+round3/engine.hpp: OK
+round3/league.cpp: OK
+round3/models/cl0.student: OK
+round3/models/endbet.tree: OK
+candidate/player.py: OK
+train/policy.txt: OK
+finite differences OK
+PASS 5000 sklearn predictions, max absolute error 0.0
+flex
+PASS 50 complete games, 6 reused instances, 6/6 positions per instance, 0 ledger mismatches.
+PASS relative import, model loading from a foreign cwd, ZIP, leading zeroes, no overwrite.
+lite
+PASS 50 complete games, 6 reused instances, 6/6 positions per instance, 0 ledger mismatches.
+PASS relative import, model loading from a foreign cwd, ZIP, leading zeroes, no overwrite.
+In file included from round3/build/env.hpp:2,
+                 from round3/engine.hpp:1,
+                 from round3/policies.hpp:1,
+                 from round3/trace.cpp:2:
+round3/build/../../pilot/pilot.cpp: In function ‘int original_main(int, char**)’:
+round3/build/../../pilot/pilot.cpp:285:1: warning: control reaches end of non-void function [-Wreturn-type]
+  285 | }
+      | ^
+440 streams, 44,000 hands, six seats validated: base bets, effective actions, balance, survival, shoe count, final rank.
+In file included from round3/build/../build/env.hpp:2,
+                 from round3/build/../engine.hpp:1,
+                 from round3/build/../policies.hpp:1,
+                 from round3/build/trace_f.cpp:2:
+round3/build/../build/../../pilot/pilot.cpp: In function ‘int original_main(int, char**)’:
+round3/build/../build/../../pilot/pilot.cpp:285:1: warning: control reaches end of non-void function [-Wreturn-type]
+  285 | }
+      | ^
+In file included from round3/build/env.hpp:2,
+                 from round3/engine.hpp:1,
+                 from round3/policies.hpp:1,
+                 from round3/league.cpp:1:
+round3/build/../../pilot/pilot.cpp: In function ‘int original_main(int, char**)’:
+round3/build/../../pilot/pilot.cpp:285:1: warning: control reaches end of non-void function [-Wreturn-type]
+  285 | }
+      | ^
+Verified the first paired full tournament.

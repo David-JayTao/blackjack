@@ -1,0 +1,10 @@
+wide 1290841 unique prefixes 149691 85812
+trained
+100 4969 mean_gain_over_U 0.05615 se 0.01085
+99 2474 mean_gain_over_U 0.01778 se 0.02006
+98 472 mean_gain_over_U 0.06356 se 0.05525
+97 423 mean_gain_over_U -0.0331 se 0.05837
+96 435 mean_gain_over_U -0.10115 se 0.06902
+95 375 mean_gain_over_U -0.032 se 0.0689
+94 404 mean_gain_over_U -0.04703 se 0.07757
+93 427 mean_gain_over_U -0.03044 se 0.06593

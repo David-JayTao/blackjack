@@ -1,8 +1,12 @@
 # BlackJack 六人平均名次优化
 
-先看[一页结论](结论.md)、[锁定方案](candidate/player.py)和[原始 M4](pilot/player.py)。本仓库按[本届指南](Guide.pdf)使用六人、六副、guard 60、100 手和初始 1000。原 competition.py 仅作八人示例。未向比赛邮箱发送任何资料。
+**当前参赛策略是 Flex。** 第四轮锁定联赛保留 591 组有效配对，蒸馏树相对 Flex 的平均名次差为 −0.0100，95% 区间为 [−0.0252, +0.0049]，未达到预注册替换条件。见[第四轮结论](round4/README.md)、[第三轮结论](round3/README.md)和[通用打包工具](BlackJack_Flex_Kit.zip)。
 
-## 使用与复现
+从仓库根目录运行 `python -m round4.pack`，按提示填写本人资料即可生成 Flex 参赛 ZIP。仓库包括第三、四轮的代码、评测明细、模型权重与可恢复检查点。第四轮训练分片可用 `python -m round4.restore_data` 解包并校验。早期实验见[一页结论](结论.md)、[111](candidate/player.py)和[原始 M4](pilot/player.py)。
+
+本仓库按[本届指南](Guide.pdf)使用六人、六副、guard 60、100 手和初始 1000。原 competition.py 仅作八人示例。
+
+## 首轮 111 与 M4 的使用及复现
 
 候选只需 player.py 和助教提供的 blackjack.py，环境需要 numpy。可从仓库根目录执行以下命令。打包前请理解并能说明策略。身份资料仅写入本地 ZIP，不要提交到 Git。
 

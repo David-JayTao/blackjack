@@ -1,4 +1,6 @@
 * text=auto eol=lf
 *.pdf binary
 *.gz binary
+/round3/** -text
+/round4/** -text
 
