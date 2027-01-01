@@ -1,0 +1,43 @@
+{
+  "prefixes": 240,
+  "all_callbacks": {
+    "bet": 24000,
+    "first_act": 22848,
+    "act": 13060
+  },
+  "eligible_windows": {
+    "bet": 2160,
+    "first_act": 917
+  },
+  "selected_window_disagreements": {
+    "bet": 596,
+    "first_act": 172
+  },
+  "categories": {
+    "middle": 175,
+    "far_behind": 218,
+    "multiple_large_bets": 218,
+    "jump_tiers": 303,
+    "hand_disagreement": 172,
+    "near_ruin": 15,
+    "recent_losses": 110,
+    "uncertain_observation": 180,
+    "double_leverage": 22,
+    "recent_gain": 86,
+    "module_Budget": 11,
+    "tight_table": 184,
+    "persistently_small": 148,
+    "last_with_path": 83,
+    "near_first": 38,
+    "large_lead": 33,
+    "slight_lead": 44,
+    "sudden_quiet": 20,
+    "module_Pursuit": 19,
+    "sudden_spike": 11,
+    "module_Protect": 1,
+    "module_Reach": 1
+  },
+  "snapshots": 153,
+  "leader_candidates": 12,
+  "trailer_candidates": 5
+}

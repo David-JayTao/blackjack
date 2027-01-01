@@ -1,0 +1,3 @@
+phase,family,index,seed,seating,arm,rank,place,first,sole,share,top2,top3,top5,last,zero,cash,up,tie,down,games,strong,strong_rank,r1,r2,r3,r4,r5
+swiss_pair,5,4,1660500004,0,Flex,3.12,8,0.15,0.0,0.0,False,False,False,False,0.0,931.19,,,,100,0,,3.1,3.05,3.1,4.0,2.35
+swiss_pair,5,4,1660500004,0,Quint-HR,2.96,1,0.38,1.0,1.0,True,True,True,False,0.0,1048.22,,,,100,80,3.225,1.9,3.5,3.3,3.0,3.1

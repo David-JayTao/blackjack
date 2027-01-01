@@ -1,0 +1,492 @@
+{
+  "flex": {
+    "py_files": 1,
+    "code_lines": 434,
+    "files": 4,
+    "bytes": 101517,
+    "model_files": 1,
+    "model_bytes": 84352,
+    "trees": 91,
+    "tree_nodes": 2769,
+    "imports": [
+      "blackjack",
+      "functools",
+      "json",
+      "math",
+      "pathlib",
+      "struct"
+    ],
+    "assets": [
+      "rank.json"
+    ]
+  },
+  "quint": {
+    "py_files": 40,
+    "code_lines": 3900,
+    "files": 59,
+    "bytes": 7745117,
+    "model_files": 9,
+    "model_bytes": 7552033,
+    "trees": 91,
+    "tree_nodes": 2769,
+    "imports": [
+      "bisect",
+      "blackjack",
+      "copy",
+      "functools",
+      "json",
+      "math",
+      "numpy",
+      "pathlib",
+      "struct",
+      "torch",
+      "types"
+    ],
+    "assets": [
+      "a6.npz",
+      "forecast6.npz",
+      "marshal6.npz",
+      "model.pt",
+      "r6.npz",
+      "rank.json",
+      "w6_100.npz",
+      "w6_98.npz",
+      "w6_99.npz"
+    ]
+  },
+  "identity": {
+    "flex_source": "12fdcf24c05f518db8e507fd04dd21028da86819df7999d236a78033edf40030",
+    "base_source": "12fdcf24c05f518db8e507fd04dd21028da86819df7999d236a78033edf40030",
+    "submission_source": "12fdcf24c05f518db8e507fd04dd21028da86819df7999d236a78033edf40030",
+    "flex_tree": "bcdcd7e3495fb6e4e5bb5d917cb89a3d11b8227bbe39d39be077fd49738d6286",
+    "base_tree": "bcdcd7e3495fb6e4e5bb5d917cb89a3d11b8227bbe39d39be077fd49738d6286",
+    "submission_tree": "bcdcd7e3495fb6e4e5bb5d917cb89a3d11b8227bbe39d39be077fd49738d6286",
+    "quint_flex5": "bc754e89132042dacfc61f0ff12d652d2d6f338e01ae589947136619cd586753",
+    "blend": "a3b444e53182450615be0d89e00af40de56cde68df0918b49bba77fe052ba63e",
+    "quint_pt": "d3533d9e28e82d237cf1d0763fb38c054c6062e1257747907a2c6366934d9490",
+    "blend_pt": "d3533d9e28e82d237cf1d0763fb38c054c6062e1257747907a2c6366934d9490",
+    "engine": "ee13029c94048658a0681904aa676aa933530aa955ab2fef5f6e94c1f559f1de"
+  },
+  "hashes": {
+    "flex": {
+      "player.py": "12fdcf24c05f518db8e507fd04dd21028da86819df7999d236a78033edf40030",
+      "rank.json": "bcdcd7e3495fb6e4e5bb5d917cb89a3d11b8227bbe39d39be077fd49738d6286",
+      "requirements.txt": "e09f656c130b9c08b2c5ab7187c891295e449ed77febea2a6ceee9cc98ccb0fc"
+    },
+    "quint": {
+      "a6.npz": "600af8ffbb07afcea291a61c3766c43326dbfddbe9165e09e8ae299a54e820bb",
+      "accord.py": "68465b40042e28c2590fb6d7ab08dbbac567e7c46390049e25045d1503a45a94",
+      "action.json": "febb1062fd1d9d1733c9c4c15d1acfd74f7843f4a8147b9dfc98f7a2ef288245",
+      "anchor.py": "80c4314b95e5a1550837694d2716e2dd1f050906ca71f96bc60db63cbffc7227",
+      "base.py": "12fdcf24c05f518db8e507fd04dd21028da86819df7999d236a78033edf40030",
+      "cardplay.py": "41c8724f875c2d517c8739f648b237ea3ffed235f6556392bd336f975e727528",
+      "choice.json": "db7ae34fb369cd5f61251eae81d7d4d5f2b38f5a0fcd745a2ae2c36442bde08c",
+      "cloud.py": "438ad6aefd07e466ddb10eed816a133526b8b4fc53bf0769a4d6bc5c10f269bc",
+      "continuation.py": "ad7f42aacd7eeea3aef5ecb0a5ad820e345bf44bb9a57ca723d03966a72d2d77",
+      "encode.py": "fc072c5df6088ab84a76f51e008e3071de9dfa8b04ffbf82dccd398bba0cfa06",
+      "exposure.py": "8ddcd1ca5148d5707b1be5aec0c83961541fdb6980eccbd24a0f681cadd88193",
+      "features.py": "61509084668286ec77be270ee7fb7665bee0ec35cb3b461d8b2d34aaf6135566",
+      "final_policy.py": "c49d470f0d28c3c1d55db38408eb014010e911d80313361119b15f0cdc81250b",
+      "fingerprint.py": "f7a1d79a24fb5172569804998d309f852922e89ba9745a4bb02d922ca1279c7d",
+      "forecast.json": "2e73502b4217cc02305c34205947dac6cd711d44ad53b6ce147dcc1210817eef",
+      "forecast6.npz": "107b708145ea91bc4534f1c33c96dc4f95330db0c75af7d33cbd49bf109591f2",
+      "forecastnet.py": "ee6a244baf9c46bb3b6596e41a74d3261ccc37cfe5ba88a8ac86f519cd4f4711",
+      "frontier.py": "163e58c21e6108c1c51afe7e85a970d7203e247d79c58eed6c80192810ce7571",
+      "horizon.py": "e956e6bd644a4cf19b08152f1422c627c55ae874d612ac2249336f665351e74b",
+      "marshal.json": "febb1062fd1d9d1733c9c4c15d1acfd74f7843f4a8147b9dfc98f7a2ef288245",
+      "marshal6.npz": "460de4cbe609a5183975321abb5767655932b995ef0e721ffcf2d1e53de1127a",
+      "menu.py": "f6141322b9036bbcc4e00b4579fe61398083b933033e4a5ae4620f91566cd8f1",
+      "model.pt": "d3533d9e28e82d237cf1d0763fb38c054c6062e1257747907a2c6366934d9490",
+      "neural.py": "bc754e89132042dacfc61f0ff12d652d2d6f338e01ae589947136619cd586753",
+      "oldreach.py": "fa75cac1f61e954eef09c7e5c1d3f6052efa9c7f4bd15c351fc299bb7a68afdc",
+      "outcomes.py": "c7f61f04ef09a5c69acff89247a52efff778ec559ad60e4299fa8f5eac292e6e",
+      "parent.py": "c24dfe6e763c2f7be47478211caf2ca0a20bb718d3ce51e58a5a13423412fd73",
+      "people.py": "f93fd8c22aa844e818000b69891f6d65205d5ea13c46f33160f07b51f67d5eea",
+      "pivot.py": "88157eaccdee099e5ad83a3f03f7ac6890790d2eefa31b92a65bed96be13ac32",
+      "player.py": "32821dbd1876bc03fc9c5a2b61dc7379eefc0bcdc79729b3cfa25b806817575e",
+      "portrait.py": "efbc5af0a55f6375bbf2d95ede5f9b915c19f177dc469d1592008728f9d3cdeb",
+      "public.py": "0d94bdce51155e48942b2d981eb5bf1c941e8b04b7fe0a9dd01c2a11135f8bfa",
+      "public_count.py": "94c2f737fc3611c212a4f9e14928ef1e669fca114cf3f58bffaecee249ccba64",
+      "qh_adapt.py": "7308096d81b89c663ce26d80b8e75f408eb58820947d424347ded2e2df906636",
+      "qh_budget.py": "c0904417fa0f2309e96dd925895fcaa4f65ee06357f7329f7fd387e60006d559",
+      "qh_end.py": "0508b23097cac272539ca01758bf2488beb4ae8a666504273e4d23d402a22821",
+      "qh_play.py": "e0c558ecf54058ad2dedbe40fbfb0f251f6776aa44f828a79bcee1aad012cdca",
+      "qhr_budget.py": "6c39583dac7f8e9db022223d14c6046e6e57bbf00590fbd0159144f74aeb3e3b",
+      "qhr_end.py": "7692e4e55f78bedc9c76796415789622afd4c474cbfa4af86d5dfb0fbe2c179d",
+      "qhr_play.py": "b168dfc557e039c3250e38fd1452b37eaec764aa2b2ede47393c872d173c103a",
+      "r6.npz": "b35e289c2609b873dca8a952c91a8423b8a50f537e9cfceb24bea109b5c7d103",
+      "rank.json": "bcdcd7e3495fb6e4e5bb5d917cb89a3d11b8227bbe39d39be077fd49738d6286",
+      "reach.json": "2e73502b4217cc02305c34205947dac6cd711d44ad53b6ce147dcc1210817eef",
+      "reach.py": "29f5b76207db500a56de6f4808bb0d52d3a105670145b24e078cf37ac1c548ff",
+      "requirements.txt": "72cabbf383d3b033df0eb37be00bb7079f51b0d08d793f0ac9d7eec4709dffbb",
+      "response.py": "575492564dd8a9a708d2e3916ffab1c439c511c5f0030c9c915f39c81be91db8",
+      "score_net.py": "38c45d0114d7fda05772c78cb7913a3fbf8a0443439b3d936f3376d8fd6b37af",
+      "tactics.py": "c29f45505ad26fe44dafc2d1aab82e04a1ab14dc7522296a176b58a5404af7ec",
+      "tells.json": "92c2f647c8b3b8eab71185aca20e7c4e5c50d44ae8d59d87ac1157846298229e",
+      "tells_agent.py": "5d8e238bbc127d265f13d82a9f41486fc88b994a7bca2185f06026b6907d7b0e",
+      "tempo.py": "15188d6ff4cb4dba17bdb1765218154cfb80489c816388e329901c57710e4cca",
+      "w6_100.npz": "70379c5b1f9d73c570da55f8cb0dff73a0460bbce2a60d684bde1a1fc749418f",
+      "w6_98.npz": "0c6459c1742cc0bddad74320fa42b9d3ec6f2eaf279b61e35040a6162c1d2a9c",
+      "w6_99.npz": "a8fafdb6563e1e7c20564a5498cd9326e306e4655d468bf11843bffc3edc4038",
+      "wait.json": "a053cb2417032c9605c7d1cc48bdcd237a181117d18b0595c5d92dcc501695f3",
+      "watch.json": "b756de57a9d0aed8270420f21cbd788fd8a4212f980013357bf2ff94c5de41a6",
+      "watch.py": "d0388a6d5c33e5a69df2c72406d29fa90259a0ed9f4bd7d0b9c5efa7a338655b",
+      "window.py": "d03462b60179a943d3abc6fd2ee89ea96d779b7df0114f8d054a867ce7decefe"
+    }
+  },
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "torch": "2.16.0+cpu",
+  "numpy": "2.6.0",
+  "thread_count": 1,
+  "git": "77410d337f961e035dcecdd051dbd47f038e1ee5",
+  "torch_parameters": 29795,
+  "checked_archives": {
+    "a6.npz": {
+      "shape": {
+        "w0": [
+          4,
+          416,
+          384
+        ],
+        "b0": [
+          4,
+          384
+        ],
+        "w1": [
+          4,
+          384,
+          192
+        ],
+        "b1": [
+          4,
+          192
+        ],
+        "w2": [
+          4,
+          192,
+          5
+        ],
+        "b2": [
+          4,
+          5
+        ],
+        "penalty": [],
+        "gate": []
+      },
+      "scalar_count": 940054,
+      "matrix_and_bias_scalars": 940052
+    },
+    "forecast6.npz": {
+      "shape": {
+        "peer_w": [
+          3,
+          64,
+          64
+        ],
+        "peer_b": [
+          3,
+          64
+        ],
+        "peer2_w": [
+          3,
+          64,
+          48
+        ],
+        "peer2_b": [
+          3,
+          48
+        ],
+        "prior_w": [
+          3,
+          48,
+          8
+        ],
+        "prior_b": [
+          3,
+          8
+        ],
+        "state_w": [
+          3,
+          240,
+          96
+        ],
+        "state_b": [
+          3,
+          96
+        ],
+        "offer_w": [
+          3,
+          40,
+          64
+        ],
+        "offer_b": [
+          3,
+          64
+        ],
+        "cond_w": [
+          3,
+          96,
+          64
+        ],
+        "cond_b": [
+          3,
+          64
+        ],
+        "responder_w": [
+          3,
+          48,
+          24
+        ],
+        "responder_b": [
+          3,
+          24
+        ],
+        "margin_w": [
+          3,
+          16,
+          24
+        ],
+        "margin_b": [
+          3,
+          24
+        ],
+        "quote_w": [
+          3,
+          40,
+          24
+        ],
+        "quote_b": [
+          3,
+          24
+        ],
+        "joint_w": [
+          3,
+          112,
+          64
+        ],
+        "joint_b": [
+          3,
+          64
+        ],
+        "finish_w": [
+          3,
+          64,
+          32
+        ],
+        "finish_b": [
+          3,
+          32
+        ],
+        "head_w": [
+          3,
+          32,
+          4
+        ],
+        "head_b": [
+          3,
+          4
+        ],
+        "penalty": [],
+        "gate": [],
+        "aversion": [],
+        "podium": []
+      },
+      "scalar_count": 154960,
+      "matrix_and_bias_scalars": 0
+    },
+    "marshal6.npz": {
+      "shape": {
+        "w0": [
+          3,
+          160,
+          192
+        ],
+        "b0": [
+          3,
+          192
+        ],
+        "w1": [
+          3,
+          192,
+          128
+        ],
+        "b1": [
+          3,
+          128
+        ],
+        "w2": [
+          3,
+          128,
+          9
+        ],
+        "b2": [
+          3,
+          9
+        ],
+        "penalty": [],
+        "gate": []
+      },
+      "scalar_count": 170333,
+      "matrix_and_bias_scalars": 170331
+    },
+    "r6.npz": {
+      "shape": {
+        "state_w": [
+          3,
+          144,
+          96
+        ],
+        "state_b": [
+          3,
+          96
+        ],
+        "condition_w": [
+          3,
+          96,
+          64
+        ],
+        "condition_b": [
+          3,
+          64
+        ],
+        "offer_w": [
+          3,
+          40,
+          64
+        ],
+        "offer_b": [
+          3,
+          64
+        ],
+        "joint_w": [
+          3,
+          64,
+          32
+        ],
+        "joint_b": [
+          3,
+          32
+        ],
+        "head_w": [
+          3,
+          32,
+          3
+        ],
+        "head_b": [
+          3,
+          3
+        ],
+        "penalty": [],
+        "gate": []
+      },
+      "scalar_count": 74795,
+      "matrix_and_bias_scalars": 0
+    },
+    "w6_100.npz": {
+      "shape": {
+        "w0": [
+          3,
+          144,
+          192
+        ],
+        "b0": [
+          3,
+          192
+        ],
+        "w1": [
+          3,
+          192,
+          128
+        ],
+        "b1": [
+          3,
+          128
+        ],
+        "w2": [
+          3,
+          128,
+          16
+        ],
+        "b2": [
+          3,
+          16
+        ],
+        "penalty": [],
+        "gate": []
+      },
+      "scalar_count": 163826,
+      "matrix_and_bias_scalars": 163824
+    },
+    "w6_98.npz": {
+      "shape": {
+        "w0": [
+          3,
+          144,
+          192
+        ],
+        "b0": [
+          3,
+          192
+        ],
+        "w1": [
+          3,
+          192,
+          128
+        ],
+        "b1": [
+          3,
+          128
+        ],
+        "w2": [
+          3,
+          128,
+          16
+        ],
+        "b2": [
+          3,
+          16
+        ],
+        "penalty": [],
+        "gate": []
+      },
+      "scalar_count": 163826,
+      "matrix_and_bias_scalars": 163824
+    },
+    "w6_99.npz": {
+      "shape": {
+        "w0": [
+          3,
+          144,
+          192
+        ],
+        "b0": [
+          3,
+          192
+        ],
+        "w1": [
+          3,
+          192,
+          128
+        ],
+        "b1": [
+          3,
+          128
+        ],
+        "w2": [
+          3,
+          128,
+          16
+        ],
+        "b2": [
+          3,
+          16
+        ],
+        "penalty": [],
+        "gate": []
+      },
+      "scalar_count": 163826,
+      "matrix_and_bias_scalars": 163824
+    }
+  }
+}

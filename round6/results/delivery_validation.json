@@ -1,0 +1,113 @@
+{
+  "phases": {
+    "e1": {
+      "seeds": 25000,
+      "valid": 24999,
+      "sha256": "84dd75f809a4444af113feda988d02c2c54cc17f6df86ac1fdb3f658120ddc27"
+    },
+    "e2": {
+      "seeds": 24000,
+      "valid": 24000,
+      "sha256": "8f31c8f52786a85859e92250adb776ce86c94ab34ab309bcb04aa1031b19326e"
+    },
+    "e3": {
+      "seeds": 120000,
+      "valid": 119998,
+      "sha256": "542c93557d5974a675518bce064bfbc069560b2e22edcdd29dbcc4c0a0da2d67"
+    },
+    "native": {
+      "seeds": 2880,
+      "valid": 2880,
+      "sha256": "fc3ebfbcb3c5a70da4a4c9af0d028715a40ccd23b03909b8bf7c0c14b8d0da32"
+    },
+    "swiss_pair": {
+      "seeds": 1104,
+      "valid": 1088,
+      "sha256": "036aab46f645dd94efa3a10421a8f1a6bf6c35d7505cab2efbac5895f550d29f"
+    },
+    "swiss_joint": {
+      "seeds": 240,
+      "valid": 239,
+      "sha256": "bbe915aef21920e79e4ce7f77d90fb066fdb11cfdfbf48bf8a91dc7fae289d45"
+    },
+    "swiss_sens": {
+      "seeds": 96,
+      "valid": 95,
+      "sha256": "8ada478ff546ac6cd54aa631d8cea92166364cebd563d9fea83cf0f426e157eb"
+    },
+    "abl": {
+      "seeds": 384,
+      "valid": 384,
+      "sha256": "0bda51c5b0c717b15f6ea887c3492bc3a57ab46fb1160104b6051d297183b4f1"
+    },
+    "abl_holdout": {
+      "seeds": 2400,
+      "valid": 2400,
+      "sha256": "b1dfabe3bb0d95bc4e1937ee0b1548e4768efefa639e3cd64aa587f04d29799f"
+    },
+    "abl_combo": {
+      "seeds": 288,
+      "valid": 288,
+      "sha256": "79ec7f06c1b3c6fdbc561ca944d3b41e5adc1f783a43366cd0d7a8a883d099ba"
+    },
+    "ood": {
+      "seeds": 864,
+      "valid": 864,
+      "sha256": "30ae5b88c5bd20611555dd4ad68f0c615dee36d167306259c53aa878c50ed466"
+    },
+    "generalize": {
+      "seeds": 864,
+      "valid": 864,
+      "sha256": "67ec3276223acc4588bedc63d12fab174a6a1d73074a08dbb8e21ad7d6565378"
+    }
+  },
+  "deliverables": {
+    "executive_summary.md": "58222a3dbdcd991d9c32bc0fcefbd28d6509b2d9483c0d7efc3e0c073566082d",
+    "final_report.md": "ef2f13a2c74e1925f3a9c13ca53c08822e664878b83cb74d2bf2ee43895a7cee",
+    "final_report.pdf": "48c0a6ffce2e507b3dcb6d2d938f4d6f2b0066bc5a5e88463a115979b81983e1",
+    "architecture_comparison.md": "0fb099dd20e2d6337ad2a10e3aeca53150a033ea61f43e1f839300d7e6357d36",
+    "ablation_report.md": "c177ccf4d073ad6a1f24108b2a0b9401aa7b30dee6a8ce3970f8ec29d581fe4e",
+    "complexity_report.md": "64732bad4458ce812891e75c7ece640abd543e4408d32d35b1f2bda0e03d91ff",
+    "case_studies.md": "56932fa602b8752da25d9f0f750dc120bd1960476c8ddec40616a5f86aa39c32",
+    "figures/01_paired_rank.png": "3dcdc587ca074ab9c7c88cbad3a9187f1cf8ad074bd77e785f8de508b3d3d2da",
+    "figures/01_paired_rank.pdf": "3ac9991a663fb8e8f01d448e51b25dc85526ea9f844363b6f911f8c49a3e0460",
+    "figures/02_rank_distribution.png": "b55ec9521243247da0aeb24e04f2f9ec51c6600b5b90a3163e698faf67ac0475",
+    "figures/02_rank_distribution.pdf": "d4984904a1e45d1e96179c057e59bcfdf2cb0420e63336ade7ec5d500218d1f5",
+    "figures/03_direct_outcomes.png": "499faa03959dd474ce78cf4b9dd0deba387ecc60877ed2254846786740edd0b7",
+    "figures/03_direct_outcomes.pdf": "93a4731b055789f0c81609477b36fdd65ea50ca2e28f671d40936187f77c41f7",
+    "figures/04_table_forest.png": "12f8234ebfcc638fce00fae183bd00c42de7759aa470da9269859b570480dddf",
+    "figures/04_table_forest.pdf": "bc00773f628540d5c7e48b9871184326e3e02730ea1d0fd45e3e7608590ff065",
+    "figures/05_table_heatmap.png": "f8ae630cf9dd14dee7c38acf960b370d162670335d1deebfe2774dba3a513f9b",
+    "figures/05_table_heatmap.pdf": "1a68fe7bccf5e778e7d0faa710d0e898f9a1bf58091f870915ef441f647ef3d7",
+    "figures/06_swiss_places.png": "5a6f4b49b2feadb3f44c2591640640d8b00138f9aacb4713b2c161afd35176e0",
+    "figures/06_swiss_places.pdf": "9393820a311b43e57b519e8d78b11e79d688ea7874d80e51db03247918a07f20",
+    "figures/07_swiss_wins.png": "138da1cb28d4600d21be3375d36534c1d1613550ba951e3a88bafee2f74ef0d9",
+    "figures/07_swiss_wins.pdf": "68deb1cbabec2d280d7b938cadc90ab59302dadb7fa579a060926dac75a0024c",
+    "figures/08_swiss_rounds.png": "e6b8c1ce4e2f140e5dded21a35635af815cc0b66d0ec0d57c126de26264de795",
+    "figures/08_swiss_rounds.pdf": "599b63ca4099f0d64263c1d87216f3c4d402f35d4cc087579cac9b984c916219",
+    "figures/09_hand_cash.png": "89b47a10f00626c172837f5826b30bd18f78197946b43fd31821ab8d27f25c8b",
+    "figures/09_hand_cash.pdf": "c3fc1b7e47fc411be4d403b0763980297e95931a06b74e668c51a91423c407ba",
+    "figures/10_hand_bet.png": "29766e3c3c695f2dcdfbe5baee6f808fdd1925febdd8da2c25eb6d0c8cd38866",
+    "figures/10_hand_bet.pdf": "11e470cc1ac19c0ec4177f5dd40b16d7224fd477ef41cf81c27baa117943d10f",
+    "figures/11_tail_hands.png": "5e5e51ba7898ec9cde2a279382620eb48c5f9e85055ead41fa5165613da96286",
+    "figures/11_tail_hands.pdf": "3c9313ae277320d1a05db4de3d7ccca8cc6e2a55bf867be4bce0b0bb3962d6f5",
+    "figures/12_drawdown.png": "2b240f3b71ff3f044880cac07738915c475b4411e4d73458d74f2e78f58a2d53",
+    "figures/12_drawdown.pdf": "9075e4a2253eaf84e87595d3a9ff6ae1e95c30a0b8fd8b77e924bb05d1b3f4c0",
+    "figures/13_trigger.png": "36d9a938abfe73fde86ff94c5ef5db1f430f59294cf8ffa0ec6d454db5937acc",
+    "figures/13_trigger.pdf": "bb1d9002e7b42fb1dff1eac8f1ca86b9cd06a2f72ba08a804f8f05fe2f72967f",
+    "figures/14_owner.png": "8b3a9342ee098da5ff37179d420462bb3ce5548478cabc21388433c49f81e293",
+    "figures/14_owner.pdf": "0270ff90a09221adb3ef2fe9e318ba45cde60542ef838b5e9360dad6babe3914",
+    "figures/15_disagreement.png": "206f08b69300b16afcece55a116afc68f0d41b44eae11506f050ff44341606d5",
+    "figures/15_disagreement.pdf": "d9c6e82a1bef7a1cd6ff57c70d92496f143b870e76074253519471f705ad523f",
+    "figures/16_ablation.png": "f3f111861369eb2a2737aeae037e6fba78466101059701973b3220eaeeb08240",
+    "figures/16_ablation.pdf": "c6ee5a681246069915eba2a29dd5a98cac5e677d7577d67b290912c39d75ccb8",
+    "figures/17_complexity.png": "164f7df8e335177dac6f447f7d03cf9342e4bf3ddc2489601b7207a5c5a1e955",
+    "figures/17_complexity.pdf": "ff50927d8f4457871894fb6cd4b74888f87652e43baa85c30d0c5b9f90cd15d6",
+    "figures/18_pareto.png": "394884abb3ac77e7e21b25781a5fbd9d5a3fef5527c669a5f9196efd672c7994",
+    "figures/18_pareto.pdf": "ae963360dbc8c29880d48a6ebce1d20146411764b06eba3dc2494b691bb8551b",
+    "figures/19_convergence.png": "2a9b9dd5c60ad760027ccafc1d871efa5d9d618658e73264432bf1d14bc68616",
+    "figures/19_convergence.pdf": "5ee76bd13c314ef1c05c12bfe79214df274bda5dcc29cbfdf9542fb9dc0ec307",
+    "figures/20_number_ratios.png": "e2f785114136cb71a1e778cb6e70ac6bd5b9ed9b29e45f52ee7103e7480d7b7a",
+    "figures/20_number_ratios.pdf": "20e61fbac42d9c200244d68519a7f51a603ae2b3cc57f6993f3ab16c87049500"
+  }
+}

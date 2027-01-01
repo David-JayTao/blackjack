@@ -1,0 +1,3 @@
+seed,family,j,prefix,hand,stage,first,second,cash,rank,bets,lead,categories,route,owner,public_hash,current_n,current_delta,current_se,complete_n,complete_delta,complete_se
+1710000120,0,120,0,100,bet,15,76,972,1,[100],222,['large_lead'],Cloud,Cloud,e4e1e0f454ed2427da0304253195d97a0496a8925ea6e1ac37bb2f6ab9dfcb76,192,0.0,0.0,192,0.0,0.0
+1710100121,1,121,1,100,bet,12,36,1089,1,"[2, 1, 1, 1, 1]",75.53253034475256,"['recent_gain', 'uncertain_observation']",Cloud,Cloud,a5f223e8a107167742ad079bcedd2bba4ebd45a3c79920ca0f16881b989d8420,192,0.0,0.0,192,0.0,0.0

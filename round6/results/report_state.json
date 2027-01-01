@@ -1,0 +1,21 @@
+{
+  "complete": [
+    "abl",
+    "abl_combo",
+    "generalize",
+    "abl_holdout",
+    "ood",
+    "native",
+    "e3",
+    "e2",
+    "e1",
+    "swiss_pair",
+    "swiss_sens",
+    "swiss_joint"
+  ],
+  "cases": true,
+  "done": true,
+  "restarts": {
+    "primary": 1
+  }
+}

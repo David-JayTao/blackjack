@@ -1,0 +1,16 @@
+{
+  "phase": "swiss_pair",
+  "family": 2,
+  "start": 4,
+  "end": 5,
+  "valid": 0,
+  "failed": [
+    {
+      "index": 4,
+      "seed": 1660200004,
+      "reason": "official_shoe_empty"
+    }
+  ],
+  "wall_s": 22.572779015000037,
+  "sha256": "0fa178b2b6830294fb566138e6d992d615a1da784e1d9f71830f9ce7ec392692"
+}

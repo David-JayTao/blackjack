@@ -1,0 +1,10 @@
+{
+  "phase": "swiss_pair",
+  "family": 4,
+  "start": 3,
+  "end": 4,
+  "valid": 1,
+  "failed": [],
+  "wall_s": 180.89284998200003,
+  "sha256": "fdbacd3137396606a58825b340c54b4cdd0b43fb936a17a297c3e36e08a6c8bb"
+}

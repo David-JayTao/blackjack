@@ -1,0 +1,719 @@
+\documentclass[UTF8,fontset=fandol,a4paper,11pt]{ctexart}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{graphicx,array,longtable,booktabs,xcolor}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{6pt}
+\setcounter{secnumdepth}{-1}
+\begin{document}
+\begin{center}
+{\LARGE BlackJack Round 6}\par
+\vspace{.25em}
+{\large 独立配对、瑞士轮与复杂度分析}
+\end{center}
+
+以完整瑞士轮平均名次为优先，推荐 Quint-HR。严格替换同时为 Quint-HR。
+
+严格替换差为 0.0212 名，95\% 区间 [0.0093, 0.0334]，共 119998 个有效配对种子。 双侧随机化 p 为 0.00070。
+
+混合直接同桌在 24000 个镜像簇中，Flex 超越 46.51\%，Quint-HR 超越 53.18\%，并列 0.31\%。
+
+独立瑞士轮的模拟夺冠率差以 Flex 减 Quint-HR 表示为 -14.14 个百分点，95\% 区间 [-16.92, -11.27]。
+
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.280000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.110000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.120000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.150000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.210000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.130000\linewidth-2\tabcolsep\relax}}
+\toprule
+指标 & Flex & Quint-HR & Flex \ensuremath{-} Quint-HR & 95\% CI & 判定 \\
+\midrule
+\endhead
+E3 严格替换平均名次 & 2.8096 & 2.7884 & 0.0212 & [0.0093, 0.0334] & Quint-HR \\
+E2 混合直接平均名次 & 3.0153 & 2.9157 & 0.0996 & [0.0768, 0.1222] & Quint-HR \\
+E3 官方原生平均名次 & 2.8444 & 2.7951 & 0.0493 & [-0.0330, 0.1309] & 区间跨零 \\
+E3 严格替换第一率 & 36.34\% & 37.19\% & -0.85 个百分点 & [-1.16, -0.54] & Quint-HR \\
+E3 严格替换破产率 & 0.0000\% & 0.0008\% & -0.0008 个百分点 & [-0.0025, 0.0000] & 区间跨零 \\
+E4 瑞士轮平均名次 & 3.2622 & 3.1671 & 0.0951 & [0.0836, 0.1068] & Quint-HR \\
+E4 模拟冠军率 & 8.13\% & 22.27\% & -14.14 个百分点 & [-16.92, -11.27] & Quint-HR \\
+E4 独占冠军率 & 7.12\% & 20.43\% & -13.31 个百分点 & [-16.05, -10.56] & Quint-HR \\
+E4 前三率 & 22.14\% & 46.48\% & -24.34 个百分点 & [-27.94, -20.57] & Quint-HR \\
+E4 破产率 & 0.0000\% & 0.0037\% & -0.0037 个百分点 & [-0.0074, -0.0009] & Flex \\
+E4 同场总榜名次差 & 9.2329 & 5.0506 & 4.1823 & [3.2257, 5.1464] & Quint-HR \\
+E4 同场超越率差 & 26.77\% & 71.54\% & -44.76 个百分点 & [-55.71, -33.37] & Quint-HR \\
+E4 25 人瑞士轮均名 & 3.2265 & 3.0883 & 0.1382 & [0.0926, 0.1849] & Quint-HR \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+Quint-HR 为 40 个 Python 文件、3,900 行有效代码，Flex 为 1 个文件、434 行。代码约 8.99 倍，模型字节约 89.53 倍。 实测自身回调成本约 22.13 倍。
+
+全部数值只解释锁定的人工对手池。赛后研究与已交的参赛包分开。
+
+\subsection{效应、统计精度和风险}
+
+严格替换中，区间排除零，点估计差异属于小幅。在既定桌权重下，95\% 区间排除了超过 0.0334 名的 Quint-HR 优势和超过 0.0000 名的 Flex 优势。若维持实测方差，半宽达到 0.01 名约需 174,017 对，较本批增加 54,019 对。配对标准误 0.00609，标准化效应 0.01007。
+
+直接同桌逐局超越率差为 -6.66 个百分点，95\% 区间 [-7.55, -5.76]，判定为Quint-HR。
+
+模拟瑞士轮均名区间排除零，夺冠率区间排除零。冠军率点估计领先者为 Quint-HR。
+
+严格替换逐种子中 Flex 胜 32.14\%、并列 35.64\%、Quint-HR 胜 32.22\%。桌内名次方差为 Flex 2.716、Quint-HR 2.896，最差十分位平均名次为 5.489、5.593，终局破产率为 0.00\%、0.00\%。稳定性按各尺度分别比较，这些风险统计为描述性估计。
+
+独立规则变化测试共 864 对，名次差 0.0891，95\% 区间 [-0.0382, 0.2164]，区间判定为区间跨零。泛化覆盖范围见预注册。
+
+正式规则下的新阵容与参数测试共 864 对，名次差 0.1134，95\% 区间 [-0.0104, 0.2373]，区间判定为区间跨零。
+
+按独立消融证据排序，检出的正贡献项为零项。移植候选以消融和可重放案例共同支持的机制为优先。
+
+独立 Cloud减完整 Quint-HR 为 +0.0067 名，95\% 区间 [-0.0733, 0.0858]，Holm p 为 1.0000。
+
+仅 Cloud 报价的 Quint-HR减完整 Quint-HR 为 -0.0312 名，95\% 区间 [-0.0825, 0.0196]，Holm p 为 1.0000。
+
+
+\subsection{样本与实验状态}
+
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.250000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.250000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.250000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.250000\linewidth-2\tabcolsep\relax}}
+\toprule
+阶段 & 完成簇 & 预定簇 & 有效簇 \\
+\midrule
+\endhead
+e1 & 25,000 & 25,000 & 24,999 \\
+e2 & 24,000 & 24,000 & 24,000 \\
+e3 & 120,000 & 120,000 & 119,998 \\
+native & 2,880 & 2,880 & 2,880 \\
+swiss\_\allowbreak{}pair & 1,104 & 1,104 & 1,088 \\
+swiss\_\allowbreak{}joint & 240 & 240 & 239 \\
+swiss\_\allowbreak{}sens & 96 & 96 & 95 \\
+abl & 384 & 384 & 384 \\
+abl\_\allowbreak{}holdout & 2,400 & 2,400 & 2,400 \\
+abl\_\allowbreak{}combo & 288 & 288 & 288 \\
+ood & 864 & 864 & 864 \\
+generalize & 864 & 864 & 864 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{方法}
+
+指定目录的代码及模型均按字节冻结。原版官方 Python 循环负责分数、结算、动作有效性和发牌消耗规则。加速档按物理牌无放回均匀洗牌，以私有环境随机流控制。原生 NumPy 发牌单独验证。镜像换座属于同一簇。替换赛程两边使用相同初始人群与桌号、局号种子，允许自适应分桌。所有无效样本按完整种子剔除。
+
+双侧 95\% 分层 bootstrap 重采样 10,000 次。平均名次以桌型或阵容等权，按原始独立种子或整场比赛采样。各模块候选采用 Holm 校正。差异区间包含零不表示性能一样，只有整段落在预设等效区间才做同等尺度的结论。
+
+指南 4.3 节规定按当前均名排序、6 人一桌、每轮 20 个大局、默认 5 轮、轮空下轮优先。实际参赛人数、人群策略分布及分桌同分处理由本地模拟指定。主赛程设 30 人，初始并列位置随机，后续同分保持既有顺序。25 人敏感性赛程改用随机同分顺序。总榜按精确均名并列。
+
+\subsection{各轮平均名次}
+
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.250000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.250000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.250000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.250000\linewidth-2\tabcolsep\relax}}
+\toprule
+轮次 & Flex & Quint-HR & 相差 \\
+\midrule
+\endhead
+1 & 3.0035 & 2.9415 & 0.0620 \\
+2 & 3.2788 & 3.1904 & 0.0884 \\
+3 & 3.3300 & 3.2282 & 0.1018 \\
+4 & 3.3474 & 3.2331 & 0.1143 \\
+5 & 3.3515 & 3.2426 & 0.1089 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{场景异质性与泛化}
+
+Quint-HR 在 11/24 类桌上的均名点估计领先。最有利为 Flex\_\allowbreak{}dense，差 0.2583 名，最不利为 ta\_\allowbreak{}fixed，差 -0.1828 名。场景级区间和 Holm p 在 E3 汇总表。
+Flex 的最差瑞士人口为 learning，平均名次 3.4593。
+Quint-HR 的最差瑞士人口为 learning，平均名次 3.3068。
+
+分布外规则独立编号，与正式成绩分开。政策均存在固定尾段手号，缩短局数时会使上层触发窗口不完整。合成规则的泛化证据和线下组员策略的成绩是不同条件。
+
+\subsection{阶段轨迹}
+
+严格替换每隔 16 个种子抽一对，共 7512 对。已出局者后续筹码和下注记零，排名与回撤延用最后状态，行动率用当手有筹码者作分母。
+
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.142857\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.142857\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.142857\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.142857\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.142857\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.142857\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.142857\linewidth-2\tabcolsep\relax}}
+\toprule
+手数 & Flex 均名变化 & Quint-HR 均名变化 & Flex 均注 & Quint-HR 均注 & Flex 期末筹码 & Quint-HR 期末筹码 \\
+\midrule
+\endhead
+1–64 & 2.15 & 2.01 & 1.00 & 1.00 & 1003.37 & 1007.62 \\
+65–80 & 0.00 & -0.11 & 1.00 & 1.14 & 1004.14 & 1009.50 \\
+81–92 & -0.07 & -0.11 & 1.00 & 1.13 & 1004.63 & 1010.83 \\
+93–96 & -0.12 & 0.50 & 49.31 & 17.68 & 1004.48 & 1008.52 \\
+97 & 0.04 & -0.03 & 65.06 & 54.98 & 1005.64 & 1006.30 \\
+98 & 0.02 & -0.03 & 52.05 & 58.35 & 1005.87 & 1005.10 \\
+99 & -0.04 & -0.12 & 97.26 & 87.29 & 1002.25 & 1002.80 \\
+100 & -0.16 & -0.33 & 263.49 & 398.50 & 988.96 & 988.90 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+两边阶段均名变化分歧最大的是第 93–96 手。区段内筹码、下注分位数、回撤、破产和动作次数率见 stages.csv，逐手轨迹见 hands.csv。起始领先保持率与从第四及以后进入前三的比例均按各策略实际状态计算。
+
+\subsection{全量对照}
+
+\#\#\# 直接同桌人数比例
+
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}}
+\toprule
+阵容 & 独立簇 & Flex & Quint-HR & 差 & 95\% CI \\
+\midrule
+\endhead
+3F-3Q & 5000 & 3.5872 & 3.3830 & 0.2041 & [0.1710, 0.2376] \\
+1F-5Q & 4999 & 3.5906 & 3.4631 & 0.1276 & [0.0893, 0.1657] \\
+5F-1Q & 5000 & 3.5247 & 3.2584 & 0.2663 & [0.2208, 0.3119] \\
+2F-4Q & 5000 & 3.6004 & 3.4275 & 0.1729 & [0.1377, 0.2089] \\
+4F-2Q & 5000 & 3.5761 & 3.2995 & 0.2766 & [0.2369, 0.3155] \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\#\#\# 混合桌型
+
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}}
+\toprule
+阵容 & 独立簇 & Flex & Quint-HR & 差 & 95\% CI \\
+\midrule
+\endhead
+official & 1000 & 2.9140 & 2.9250 & -0.0110 & [-0.1030, 0.0825] \\
+conservative & 1000 & 1.9680 & 1.9285 & 0.0395 & [-0.0675, 0.1450] \\
+fixed & 1000 & 2.6395 & 2.7180 & -0.0785 & [-0.1995, 0.0450] \\
+random & 1000 & 2.5315 & 2.5400 & -0.0085 & [-0.0765, 0.0605] \\
+aggressive & 1000 & 2.4890 & 2.5070 & -0.0180 & [-0.0875, 0.0520] \\
+all\_\allowbreak{}in & 1000 & 1.5275 & 1.4750 & 0.0525 & [0.0095, 0.0955] \\
+late & 1000 & 3.0355 & 3.0590 & -0.0235 & [-0.1480, 0.1035] \\
+ta\_\allowbreak{}fixed & 1000 & 2.6650 & 2.6735 & -0.0085 & [-0.1360, 0.1155] \\
+dp\_\allowbreak{}fixed & 1000 & 2.6545 & 2.6675 & -0.0130 & [-0.1410, 0.1150] \\
+Q-learning & 1000 & 3.2980 & 3.1655 & 0.1325 & [0.0335, 0.2335] \\
+DDQN & 1000 & 3.4360 & 3.2345 & 0.2015 & [0.0815, 0.3235] \\
+PPO & 1000 & 3.3790 & 3.2405 & 0.1385 & [0.0180, 0.2595] \\
+M4 & 1000 & 3.2610 & 3.2150 & 0.0460 & [-0.0625, 0.1565] \\
+111 & 1000 & 3.4575 & 3.3195 & 0.1380 & [0.0180, 0.2610] \\
+Lite & 1000 & 3.5155 & 3.2145 & 0.3010 & [0.1790, 0.4275] \\
+FlexMLP & 1000 & 3.4410 & 3.2205 & 0.2205 & [0.1040, 0.3365] \\
+Blend & 1000 & 3.5230 & 3.2835 & 0.2395 & [0.1210, 0.3605] \\
+Ensemble & 1000 & 3.5115 & 3.2295 & 0.2820 & [0.1640, 0.4035] \\
+Cloud & 1000 & 3.6965 & 3.4730 & 0.2235 & [0.1070, 0.3380] \\
+Flex\_\allowbreak{}dense & 1000 & 3.5080 & 3.2730 & 0.2350 & [0.1105, 0.3600] \\
+risk\_\allowbreak{}mix & 1000 & 2.3720 & 2.3055 & 0.0665 & [-0.0220, 0.1565] \\
+learning\_\allowbreak{}mix & 1000 & 3.4625 & 3.2800 & 0.1825 & [0.0660, 0.2970] \\
+course\_\allowbreak{}mix & 1000 & 3.1870 & 3.0835 & 0.1035 & [-0.0090, 0.2165] \\
+held\_\allowbreak{}out & 1000 & 2.8950 & 2.9460 & -0.0510 & [-0.1690, 0.0655] \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\#\#\# 瑞士轮人口
+
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}}
+\toprule
+阵容 & 独立簇 & Flex & Quint-HR & 差 & 95\% CI \\
+\midrule
+\endhead
+course & 183 & 3.2955 & 3.2134 & 0.0821 & [0.0549, 0.1089] \\
+learning & 183 & 3.4593 & 3.3068 & 0.1526 & [0.1223, 0.1826] \\
+conservative & 181 & 3.1536 & 3.0782 & 0.0754 & [0.0461, 0.1048] \\
+aggressive & 179 & 3.0279 & 2.9865 & 0.0414 & [0.0151, 0.0682] \\
+related & 182 & 3.4502 & 3.3042 & 0.1459 & [0.1128, 0.1785] \\
+diverse & 180 & 3.1869 & 3.1137 & 0.0732 & [0.0500, 0.0961] \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\#\#\# 瑞士轮同场
+
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}}
+\toprule
+阵容 & 独立簇 & Flex & Quint-HR & 差 & 95\% CI \\
+\midrule
+\endhead
+course & 40 & 3.3687 & 3.2360 & 0.1327 & [0.0818, 0.1862] \\
+learning & 40 & 3.4510 & 3.3013 & 0.1497 & [0.0797, 0.2185] \\
+conservative & 40 & 3.1735 & 3.0195 & 0.1540 & [0.0907, 0.2172] \\
+aggressive & 40 & 3.0528 & 2.9547 & 0.0980 & [0.0230, 0.1777] \\
+related & 39 & 3.4318 & 3.2703 & 0.1615 & [0.0862, 0.2367] \\
+diverse & 40 & 3.1980 & 3.0972 & 0.1008 & [0.0555, 0.1462] \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\#\#\# 未见阵容
+
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}}
+\toprule
+阵容 & 独立簇 & Flex & Quint-HR & 差 & 95\% CI \\
+\midrule
+\endhead
+switching & 144 & 2.8750 & 3.0069 & -0.1319 & [-0.4306, 0.1667] \\
+small\_\allowbreak{}mix & 144 & 2.5694 & 2.2917 & 0.2778 & [0.0069, 0.5625] \\
+early\_\allowbreak{}pressure & 144 & 2.0903 & 2.2431 & -0.1528 & [-0.3819, 0.0764] \\
+related\_\allowbreak{}dense & 144 & 3.5625 & 3.2361 & 0.3264 & [-0.0417, 0.6875] \\
+related\_\allowbreak{}mixed & 144 & 2.8750 & 2.7500 & 0.1250 & [-0.1736, 0.4306] \\
+learned\_\allowbreak{}switch & 144 & 3.3611 & 3.1250 & 0.2361 & [-0.1250, 0.5903] \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\#\#\# swiss\_\allowbreak{}pair 赛程结果
+
+有效赛程中实际执行官方完整大局 984,860 局。 无焦点席位、输入完全相同的成对场次复用同一条官方执行结果。
+
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.280000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.110000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.120000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.150000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.210000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.130000\linewidth-2\tabcolsep\relax}}
+\toprule
+指标 & Flex & Quint-HR & 差 & 95\% CI & 判定 \\
+\midrule
+\endhead
+总榜名次 & 8.9684 & 5.5354 & 3.4329 & [2.9918, 3.8694] & Quint-HR \\
+含并列冠军率 & 8.13\% & 22.27\% & -14.14 个百分点 & [-16.92, -11.27] & Quint-HR \\
+独占冠军率 & 7.12\% & 20.43\% & -13.31 个百分点 & [-16.05, -10.56] & Quint-HR \\
+冠位份额 & 7.62\% & 21.32\% & -13.70 个百分点 & [-16.40, -10.93] & Quint-HR \\
+前五率 & 38.99\% & 64.31\% & -25.32 个百分点 & [-29.20, -21.43] & Quint-HR \\
+末五率 & 3.01\% & 0.46\% & 2.56 个百分点 & [1.46, 3.65] & Quint-HR \\
+进入强桌大局数 & 33.2278 & 43.4850 & -10.2573 & [-12.2361, -8.2710] & Quint-HR \\
+强桌平均单局名次 & 3.4971 & 3.3409 & 0.1562 & [—, —] & 区间未估计 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+Flex 的含并列冠军率 95\% 区间为 [6.56\%, 9.79\%]。
+Quint-HR 的含并列冠军率 95\% 区间为 [19.80\%, 24.74\%]。
+
+\#\#\# swiss\_\allowbreak{}joint 赛程结果
+
+有效赛程中实际执行官方完整大局 119,500 局。 无焦点席位、输入完全相同的成对场次复用同一条官方执行结果。
+
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.280000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.110000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.120000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.150000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.210000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.130000\linewidth-2\tabcolsep\relax}}
+\toprule
+指标 & Flex & Quint-HR & 差 & 95\% CI & 判定 \\
+\midrule
+\endhead
+总榜名次 & 9.2329 & 5.0506 & 4.1823 & [3.2257, 5.1464] & Quint-HR \\
+含并列冠军率 & 5.87\% & 25.11\% & -19.24 个百分点 & [-25.57, -12.55] & Quint-HR \\
+独占冠军率 & 5.03\% & 23.00\% & -17.97 个百分点 & [-24.22, -11.71] & Quint-HR \\
+冠位份额 & 5.45\% & 24.05\% & -18.61 个百分点 & [-24.85, -12.30] & Quint-HR \\
+前五率 & 35.07\% & 67.35\% & -32.28 个百分点 & [-40.70, -23.86] & Quint-HR \\
+末五率 & 2.52\% & 0.43\% & 2.09 个百分点 & [-0.01, 4.22] & 区间跨零 \\
+进入强桌大局数 & 32.2671 & 43.9765 & -11.7094 & [-16.2052, -7.2009] & Quint-HR \\
+强桌平均单局名次 & 3.5369 & 3.3111 & 0.2258 & [—, —] & 区间未估计 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+Flex 的含并列冠军率 95\% 区间为 [3.33\%, 8.81\%]。
+Quint-HR 的含并列冠军率 95\% 区间为 [20.03\%, 30.17\%]。
+
+\#\#\# swiss\_\allowbreak{}sens 赛程结果
+
+有效赛程中实际执行官方完整大局 69,280 局。 无焦点席位、输入完全相同的成对场次复用同一条官方执行结果。
+
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.280000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.110000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.120000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.150000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.210000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.130000\linewidth-2\tabcolsep\relax}}
+\toprule
+指标 & Flex & Quint-HR & 差 & 95\% CI & 判定 \\
+\midrule
+\endhead
+总榜名次 & 7.9813 & 4.4056 & 3.5757 & [2.4493, 4.6625] & Quint-HR \\
+含并列冠军率 & 9.44\% & 30.42\% & -20.97 个百分点 & [-31.39, -10.63] & Quint-HR \\
+独占冠军率 & 9.44\% & 30.42\% & -20.97 个百分点 & [-31.39, -10.63] & Quint-HR \\
+冠位份额 & 9.44\% & 30.42\% & -20.97 个百分点 & [-31.39, -10.63] & Quint-HR \\
+前五率 & 42.85\% & 68.12\% & -25.28 个百分点 & [-37.92, -11.88] & Quint-HR \\
+末五率 & 3.12\% & 1.04\% & 2.08 个百分点 & [0.00, 5.21] & 区间跨零 \\
+进入强桌大局数 & 33.0000 & 45.6944 & -12.6944 & [-19.8337, -5.2778] & Quint-HR \\
+强桌平均单局名次 & 3.3087 & 3.1805 & 0.1282 & [—, —] & 区间未估计 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+Flex 的含并列冠军率 95\% 区间为 [4.17\%, 15.62\%]。
+Quint-HR 的含并列冠军率 95\% 区间为 [21.88\%, 39.79\%]。
+
+\#\#\# 非正式赛制单独细分
+
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.166667\linewidth-2\tabcolsep\relax}}
+\toprule
+规则组合 & 配对 & Flex & Quint-HR & 差 & 95\% CI \\
+\midrule
+\endhead
+4 decks / 50 guard / 100 hands / 900 chips & 288 & 2.7465 & 2.8438 & -0.0972 & [-0.3472, 0.1528] \\
+8 decks / 72 guard / 100 hands / 1300 chips & 288 & 2.7465 & 2.6042 & 0.1424 & [-0.0972, 0.3819] \\
+6 decks / 80 guard / 90 hands / 1000 chips & 288 & 3.1076 & 2.8854 & 0.2222 & [0.0868, 0.3576] \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{阅读顺序}
+
+首先看 核心结论，然后阅读 真实架构、模块消融、复杂度 和 案例。原始 CSV、分片和失败编号在 results。图表数据与 PNG、PDF 配对存于 figures。
+\clearpage
+\section{Flex 与 Quint-HR 的代码结构}
+
+指定 Flex 与 submission 中的 player.py，以及 Quint-HR 内的 base.py，三个文件逐字节一致。三处 rank.json 也一致。Quint-HR 的 neural.py 对应五网络混合的 Flex5 分支，权重与本仓库 Blend 同源，入口代码单独校验。所有文件哈希保存在 assets.json。
+
+
+\subsection{与正式环境的交互}
+
+两者均只接受比赛回调，自己保存筹码及估计。Quint-HR 的六个专家在下注时各自结算上手并报价。无论采用哪个报价，它们随后看到真实开牌和实际的 Double、Hit、Stand 或投降结果，形成一致的观察流。手牌阶段只向 Cloud 和当前负责人取原生动作。替换器算出跟随表时在轻量局部对象上构造计划，保持专家的私有决策状态。
+
+Flex 的估计量有筹码均值、赔率方差、下注平方的指数均值。后段为每位对手推算终局分布，按排名近似收益生成候选。未触发集体抬注或稳定固定注回退时，用一棵 80 叶分类树对七种候选排序，树由三 MLP 蒸馏。末手以 90 棵梯度提升树给具体金额打分。拿到牌后，普通局面用无限牌靴期望收益，末手在同一个庄家结局下估计相对名次。
+
+Quint-HR 的开局至少包含同源 Flex 以及五个网络 Flex5。Forecast 是 continuation.Agent，独立 Cloud 是 cloud.Agent，Accord 另有预算和分步下注。Horizon 的末手从顶层临时子类改用 Weigh。代码和报告中的“Forecast”名称可能指两层，顶层专家是继续策略，里面另有 Deep Sets 的对手响应估计。独立压测调用这六路中各个真实入口。模型文件中的数组布局与调用次数见 资产清单及运行调用表。
+
+\subsection{额外模块怎样介入}
+
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.333333\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.333333\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.333333\linewidth-2\tabcolsep\relax}}
+\toprule
+模块 & 实际入口 & 行为 \\
+\midrule
+\endhead
+Drawdown、Shock、Mirror & 顶层回撤计数、qh\_\allowbreak{}adapt.analyze 与 qh\_\allowbreak{}budget & 追踪连续亏损和峰值，检测公开注码突变，近距离镜像才允许小额偏移 \\
+资金预算、Buffer、Ladder & qh\_\allowbreak{}budget & 余额限制计入加倍可能造成的损失，必要时缩小注码或手牌风险上界 \\
+Reach、Pursuit、Protect & qhr\_\allowbreak{}budget & 第 97～99 手复核在若干公开筹码层级下的向上跨越与防追风险 \\
+CloseRank & qhr\_\allowbreak{}play.first & 近距离多对手情况下按共享庄家和稠密排名重新做首次动作及后续策略 \\
+Count、Balance、Merit、Reserve & qh\_\allowbreak{}play.first & 在可见牌组成、观察价值或加倍超限时复核首次动作 \\
+Swerve & qh\_\allowbreak{}play.first & 对第 98、99 手大注，或第 100 手被风险上界挡住的加倍，改用排名成本 \\
+Weigh 与末手压力测试 & 顶层 Horizon、qh\_\allowbreak{}end、qhr\_\allowbreak{}end & 在观测误差、跟注放缩等压力情形下比较报价和加倍上界 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{原版规则边界}
+
+正常大局为六人、100 手、1000 筹码，6 副牌，余额非正便出局。庄家 17 停牌。Double 资金不足会回落普通要牌环节，Surrender 损失向下取整。庄家起手 BJ 走提前结算路径，此路径可延后淘汰和洗靴。若仍存活但余额为零，正下注提案在下注夹取的第一分支会变成 0。官方终局使用稠密排名。上述边界有独立样例测试。
+
+两种提交的尾段时点都有常数。Flex 第 93 手开始变化，第 100 手固定为末局。Quint-HR 又增加第 65 手等阈值和六座的模型参数。因此规则变化只做分布外观察，不能替代正式赛制结论。
+
+\clearpage
+\section{复杂度、运行成本和边际收益}
+
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.460000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.180000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.180000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.180000\linewidth-2\tabcolsep\relax}}
+\toprule
+指标 & Flex & Quint-HR & Q/F \\
+\midrule
+\endhead
+Python 文件数 & 1 & 40 & 40.00 \\
+有效代码行 & 434 & 3,900 & 8.99 \\
+文件数 & 4 & 59 & 14.75 \\
+解压字节 & 101,517 & 7,745,117 & 76.29 \\
+模型文件数 & 1 & 9 & 9.00 \\
+模型字节 & 84,352 & 7,552,033 & 89.53 \\
+决策树 & 91 & 91 & 1.00 \\
+树节点 & 2,769 & 2,769 & 1.00 \\
+Declared dependencies & 1 & 2 & 2.00 \\
+神经模型数组元素 & 0 & 1,861,401 & — \\
+原包压缩字节 & 39,717 & 7,035,896 & 177.15 \\
+模块导入 ms & 2.269 & 7.311 & 3.22 \\
+首次实例 ms & 13.992 & 5866.870 & 419.30 \\
+热实例 ms & 0.003 & 0.045 & 13.03 \\
+峰值进程 KiB & 41764.000 & 255956.000 & 6.13 \\
+单进程实测局/秒 & 3.102 & 1.537 & 0.50 \\
+CPU 平均核心占用 & 0.865 & 0.658 & 0.76 \\
+完整混合桌 ms mean & 322.313 & 650.667 & 2.02 \\
+完整混合桌 ms p50 & 328.506 & 632.932 & 1.93 \\
+完整混合桌 ms p95 & 511.375 & 908.206 & 1.78 \\
+完整混合桌 ms p99 & 536.327 & 1006.194 & 1.88 \\
+自身每局决策 ms mean & 17.075 & 377.921 & 22.13 \\
+自身每局决策 ms p50 & 13.024 & 367.619 & 28.23 \\
+自身每局决策 ms p95 & 40.126 & 555.517 & 13.84 \\
+自身每局决策 ms p99 & 43.321 & 563.314 & 13.00 \\
+每百手均摊 每手 \ensuremath{\mu}s mean & 170.754 & 3779.207 & 22.13 \\
+每百手均摊 每手 \ensuremath{\mu}s p50 & 130.236 & 3676.188 & 28.23 \\
+每百手均摊 每手 \ensuremath{\mu}s p95 & 401.259 & 5555.168 & 13.84 \\
+每百手均摊 每手 \ensuremath{\mu}s p99 & 433.207 & 5633.140 & 13.00 \\
+动作回调 \ensuremath{\mu}s mean & 58.786 & 1584.795 & 26.96 \\
+动作回调 \ensuremath{\mu}s p50 & 4.736 & 251.047 & 53.01 \\
+动作回调 \ensuremath{\mu}s p95 & 42.454 & 5269.316 & 124.12 \\
+动作回调 \ensuremath{\mu}s p99 & 580.606 & 24977.162 & 43.02 \\
+bet \ensuremath{\mu}s p50 & 21.351 & 604.306 & 28.30 \\
+bet \ensuremath{\mu}s p95 & 315.377 & 14952.973 & 47.41 \\
+bet \ensuremath{\mu}s p99 & 3643.352 & 62026.697 & 17.02 \\
+first\_\allowbreak{}act \ensuremath{\mu}s p50 & 4.643 & 211.124 & 45.47 \\
+first\_\allowbreak{}act \ensuremath{\mu}s p95 & 10.228 & 1851.478 & 181.01 \\
+first\_\allowbreak{}act \ensuremath{\mu}s p99 & 205.701 & 5861.038 & 28.49 \\
+act \ensuremath{\mu}s p50 & 1.204 & 7.157 & 5.94 \\
+act \ensuremath{\mu}s p95 & 2.469 & 16.761 & 6.79 \\
+act \ensuremath{\mu}s p99 & 4.353 & 26.151 & 6.01 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+源码行数去掉空白与单独注释，保留文档字符串。神经数组元素统计含 Torch buffer 与 NPZ 网络权重，扣除各档案两个门槛标量。树按磁盘中唯一模型计算。两个提交均在测试台按一核限制库线程运行，峰值内存包含 Python 与依赖，完整混合桌含环境和其他席位。基准与并行评测同机运行，绝对时间受资源竞争影响。
+
+独立 Cloud 与 Quint-HR 使用同一套包内资源。Cloud 自身调用范围较小，磁盘依赖按原包共享计价，配置和可选模型未做裁剪。
+
+在 abl\_\allowbreak{}holdout 的 2400 个配对前缀上，Cloud 2.7604，Quint-HR 2.7537，Cloud 减 Quint-HR 0.0067，95\% 区间 [-0.0733, 0.0858]。
+
+在 abl 的 384 个配对前缀上，Cloud 2.6589，Quint-HR 2.8099，Cloud 减 Quint-HR -0.1510，95\% 区间 [-0.3385, 0.0391]。
+
+逐步加复杂度的比较使用完全相同的独立消融种子。名次差按后一个更复杂版本减前一个版本计算。
+
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.200000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.200000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.200000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.200000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.200000\linewidth-2\tabcolsep\relax}}
+\toprule
+候选 & 基准 & 配对 & 名次差 & 95\% CI \\
+\midrule
+\endhead
+Cloud & Flex & 2400 & -0.0858 & [-0.1604, -0.0129] \\
+Quint-HR & Cloud & 2400 & -0.0067 & [-0.0858, 0.0733] \\
+Quint-HR & Flex & 2400 & -0.0925 & [-0.1758, -0.0104] \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+Cloud 独立回调均值为 79.14 ms/大局，峰值 249.0 MiB。
+
+复杂度及实测收益应并列考量。若存在显著但极小的均名优势，统计意义与工程成本仍分别报告。见 复杂度图 和 Pareto 图。
+\clearpage
+\section{模块消融与触发统计}
+
+\subsection{abl}
+
+有效 384 组，已完成 384/384 个预定簇。
+
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.200000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.200000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.200000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.200000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.200000\linewidth-2\tabcolsep\relax}}
+\toprule
+版本 & 平均名次 & 相对完整 Quint-HR 的差 & 95\% CI & Holm p \\
+\midrule
+\endhead
+Cloud & 2.6589 & -0.1510 & [-0.3385, 0.0391] & 1.000 \\
+Horizon & 2.6641 & -0.1458 & [-0.3385, 0.0469] & 1.000 \\
+Forecast & 2.6797 & -0.1302 & [-0.3152, 0.0573] & 1.000 \\
+quint\_\allowbreak{}upper & 2.6953 & -0.1146 & [-0.3048, 0.0781] & 1.000 \\
+no\_\allowbreak{}Hand & 2.7214 & -0.0885 & [-0.2760, 0.1016] & 1.000 \\
+cloud\_\allowbreak{}only & 2.7578 & -0.0521 & [-0.1745, 0.0677] & 1.000 \\
+Flex5 & 2.7656 & -0.0443 & [-0.2448, 0.1562] & 1.000 \\
+no\_\allowbreak{}Budget & 2.7917 & -0.0182 & [-0.0781, 0.0365] & 1.000 \\
+no\_\allowbreak{}CloseRank & 2.7969 & -0.0130 & [-0.0781, 0.0495] & 1.000 \\
+no\_\allowbreak{}Swerve & 2.7995 & -0.0104 & [-0.0339, 0.0130] & 1.000 \\
+no\_\allowbreak{}Pursuit & 2.8073 & -0.0026 & [-0.0156, 0.0078] & 1.000 \\
+no\_\allowbreak{}Final & 2.8073 & -0.0026 & [-0.0078, 0.0000] & 1.000 \\
+no\_\allowbreak{}Mirror & 2.8099 & 0.0000 & [0.0000, 0.0000] & 1.000 \\
+no\_\allowbreak{}Reach & 2.8099 & 0.0000 & [0.0000, 0.0000] & 1.000 \\
+no\_\allowbreak{}Protect & 2.8229 & 0.0130 & [0.0000, 0.0339] & 1.000 \\
+Accord & 2.8490 & 0.0391 & [-0.1615, 0.2396] & 1.000 \\
+no\_\allowbreak{}Shock & 2.8620 & 0.0521 & [-0.0859, 0.1953] & 1.000 \\
+no\_\allowbreak{}Count & 2.8828 & 0.0729 & [-0.0260, 0.1745] & 1.000 \\
+no\_\allowbreak{}Balance & 2.9062 & 0.0964 & [-0.0885, 0.2865] & 1.000 \\
+Flex & 2.9427 & 0.1328 & [-0.0703, 0.3359] & — \\
+flex\_\allowbreak{}upper & 3.0469 & 0.2370 & [0.0521, 0.4193] & 0.287 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{abl\_\allowbreak{}holdout}
+
+有效 2400 组，已完成 2400/2400 个预定簇。
+
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.200000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.200000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.200000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.200000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.200000\linewidth-2\tabcolsep\relax}}
+\toprule
+版本 & 平均名次 & 相对完整 Quint-HR 的差 & 95\% CI & Holm p \\
+\midrule
+\endhead
+cloud\_\allowbreak{}only & 2.7225 & -0.0312 & [-0.0825, 0.0196] & 1.000 \\
+no\_\allowbreak{}CloseRank & 2.7396 & -0.0142 & [-0.0354, 0.0067] & 1.000 \\
+no\_\allowbreak{}Final & 2.7487 & -0.0050 & [-0.0133, 0.0033] & 1.000 \\
+no\_\allowbreak{}Hand & 2.7521 & -0.0017 & [-0.0771, 0.0721] & 1.000 \\
+Cloud & 2.7604 & 0.0067 & [-0.0733, 0.0858] & 1.000 \\
+quint\_\allowbreak{}upper & 2.7642 & 0.0104 & [-0.0654, 0.0842] & 1.000 \\
+no\_\allowbreak{}Budget & 2.7671 & 0.0133 & [-0.0179, 0.0446] & 1.000 \\
+Flex & 2.8462 & 0.0925 & [0.0104, 0.1758] & — \\
+flex\_\allowbreak{}upper & 2.9250 & 0.1712 & [0.0954, 0.2467] & 0.000 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{abl\_\allowbreak{}combo}
+
+有效 288 组，已完成 288/288 个预定簇。
+
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.200000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.200000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.200000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.200000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.200000\linewidth-2\tabcolsep\relax}}
+\toprule
+版本 & 平均名次 & 相对完整 Quint-HR 的差 & 95\% CI & Holm p \\
+\midrule
+\endhead
+no\_\allowbreak{}Protect\_\allowbreak{}CloseRank & 2.7535 & -0.0208 & [-0.0660, 0.0278] & 1.000 \\
+no\_\allowbreak{}Reach\_\allowbreak{}Pursuit & 2.7674 & -0.0069 & [-0.0278, 0.0139] & 1.000 \\
+no\_\allowbreak{}Budget\_\allowbreak{}Final & 2.7847 & 0.0104 & [-0.0868, 0.1076] & 1.000 \\
+no\_\allowbreak{}Mirror\_\allowbreak{}Shock & 2.8403 & 0.0660 & [-0.0833, 0.2153] & 1.000 \\
+Flex & 2.8750 & 0.1007 & [-0.1354, 0.3437] & — \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{报价、控制者和动作}
+
+预定 E3 轨迹抽样中观测到 751,200 个 Quint-HR 报价。
+
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.333333\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.333333\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.333333\linewidth-2\tabcolsep\relax}}
+\toprule
+类别 & 标签 & 次数 \\
+\midrule
+\endhead
+bet\_\allowbreak{}total & all & 751,200 \\
+diff\_\allowbreak{}cloud & any & 7,314 \\
+diff\_\allowbreak{}flex & any & 27,229 \\
+disagree & any & 30,761 \\
+drawdown & true & 102,638 \\
+hand\_\allowbreak{}changes & vs\_\allowbreak{}cloud & 141,638 \\
+hand\_\allowbreak{}route & Accord & 2,008 \\
+hand\_\allowbreak{}route & Balance & 173,409 \\
+hand\_\allowbreak{}route & CloseRank & 1,781 \\
+hand\_\allowbreak{}route & Cloud & 366,046 \\
+hand\_\allowbreak{}route & Count & 74,304 \\
+hand\_\allowbreak{}route & Flex & 38 \\
+hand\_\allowbreak{}route & Flex5 & 27 \\
+hand\_\allowbreak{}route & Forecast & 982 \\
+hand\_\allowbreak{}route & Horizon & 106 \\
+hand\_\allowbreak{}route & Merit & 60,540 \\
+hand\_\allowbreak{}route & Natural & 33,803 \\
+hand\_\allowbreak{}route & NoAction & 35,256 \\
+hand\_\allowbreak{}route & Reserve & 597 \\
+hand\_\allowbreak{}route & Swerve & 2,303 \\
+mirror\_\allowbreak{}condition & match & 0 \\
+mirror\_\allowbreak{}condition & priced & 0 \\
+owner & Accord & 3,329 \\
+owner & Cloud & 743,289 \\
+owner & Flex & 179 \\
+owner & Flex5 & 526 \\
+owner & Forecast & 3,108 \\
+owner & Horizon & 769 \\
+route & Accord & 3,329 \\
+route & Budget & 907 \\
+route & Cloud & 722,238 \\
+route & Cover & 3 \\
+route & Flex & 170 \\
+route & Flex5 & 526 \\
+route & Forecast & 2,736 \\
+route & Horizon & 768 \\
+route & Ladder & 383 \\
+route & Protect & 39 \\
+route & Pursuit & 290 \\
+route & Reach & 5 \\
+route & Recheck & 12,966 \\
+route & Surge & 2,348 \\
+route & Unit & 4,134 \\
+route & Weigh & 358 \\
+shock & true & 46,915 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+末手 Cloud 路由 6,729/7,512。原报告的 40 局均归 Cloud，当前以抽样复核为准。
+
+普通路由标签表示最终生效、且未被随后规则覆盖的来源。触发条件和模型调用另有计数。赔率预算也可能只影响后续加倍上界。消融差异是同前缀分布上的总影响，不能把几个模块效果相加。
+
+独立复核后达到 Holm 标准的正贡献项为 零项。
+
+\subsection{原版分支与同状态动作改变}
+
+在 48 个原版完整大局中，逐事件核对插桩前后的动作、观察、筹码及名次。取消单模块后的报价或动作只用于比较。真实前缀始终沿原版动作推进。
+
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.142857\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.142857\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.142857\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.142857\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.142857\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.142857\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.142857\linewidth-2\tabcolsep\relax}}
+\toprule
+模块 & 条件检查 & 条件通过 & 改变下注 & 改变首动 & 改变续动 & 改动且原版异于 Cloud \\
+\midrule
+\endhead
+Balance & 4216 & 1302 & 0 & 212 & 64 & 72 \\
+Budget & 322 & 10 & 10 & 1 & 1 & 10 \\
+CloseRank & 4586 & 10 & 0 & 2 & 0 & 2 \\
+Count & 2914 & 419 & 0 & 24 & 6 & 29 \\
+Drawdown & 322 & 48 & 3 & 0 & 0 & 3 \\
+Final & 192 & 48 & 3 & 1 & 0 & 4 \\
+Mirror & 1578 & — & 0 & 0 & 0 & 0 \\
+Protect & 40 & 1 & 1 & 0 & 1 & 1 \\
+Pursuit & 40 & — & 0 & 0 & 0 & 0 \\
+Reach & 69 & — & 0 & 0 & 0 & 0 \\
+Shock & 1708 & 307 & 32 & 6 & 2 & 10 \\
+Swerve & 4329 & 19 & 0 & 3 & 0 & 3 \\
+Weigh & 48 & 46 & 3 & 0 & 0 & 3 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+部分规则同一手会被多个分支评估，调用次数与独立手数有区别。Weigh 的通过计数对应进入其保护路径，影响通过切换 Horizon 自身末手报价复核。
+\clearpage
+\section{相同公开前缀的反事实残局}
+
+发现阶段运行 240 个独立真实前缀，耗靴 0 个。保存 768 个下注或首次动作分歧点。
+
+通过回放保存 153 份分支前完整环境和公开回调，私有环境快照由离线审计采集。 bet 预设窗口的分歧率为 596/2160（27.59\%）。 first\_\allowbreak{}act 预设窗口的分歧率为 172/917（18.76\%）。
+
+两个原版 Agent 都收到实际参与者看到的同一合法回调流。分支重放至目标，并校验公共回调哈希。只切换当前动作时，后续统一使用 Flex。完整切换时，在目标起分别用双方原策略。投注前分歧对当时可用的剩余牌进行共同打散。首次动作分歧保留已发开局及当手原序列，从下一手重新抽样未知顺序。固定状态分析条件化于已抽到的隐含鞋组成，各场景的初始牌局覆盖不同可见历史，没有为单状态拟合完整后验。
+
+\begingroup\footnotesize
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.125000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.125000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.125000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.125000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.125000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.125000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.125000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.125000\linewidth-2\tabcolsep\relax}}
+\toprule
+种子 & 手数 & 阶段 & F 动作 & Q 动作 & 当前动作差及 95\% CI & 策略差及 95\% CI & 标签 \\
+\midrule
+\endhead
+1710900009 & 65 & bet & 1 & 9 & +0.167 [-0.279, +0.612]，48 对 & +0.250 [-0.341, +0.841]，48 对 & Surge \\
+1711300013 & 100 & bet & 137 & 587 & +1.229 [+0.630, +1.828]，48 对 & +1.229 [+0.630, +1.828]，48 对 & Cloud \\
+1710000000 & 97 & first\_\allowbreak{}act & Continue & Surrender & +0.000 [+0.000, +0.000]，48 对 & -0.021 [-0.062, +0.020]，48 对 & Merit \\
+1710800008 & 97 & bet & 450 & 352 & +0.182 [-0.042, +0.406]，192 对 & +0.427 [+0.180, +0.675]，192 对 & Budget \\
+1710000048 & 97 & bet & 182 & 19 & +0.042 [-0.119, +0.202]，192 对 & +0.057 [-0.109, +0.224]，192 对 & Protect \\
+1710000120 & 100 & bet & 15 & 76 & +0.000 [+0.000, +0.000]，192 对 & +0.000 [+0.000, +0.000]，192 对 & Cloud \\
+1710100121 & 100 & bet & 12 & 36 & +0.000 [+0.000, +0.000]，192 对 & +0.000 [+0.000, +0.000]，192 对 & Cloud \\
+1710200194 & 100 & bet & 75 & 25 & -0.073 [-0.233, +0.087]，96 对 & -0.073 [-0.233, +0.087]，96 对 & Cloud \\
+1710700007 & 100 & bet & 285 & 12 & +0.583 [+0.350, +0.817]，96 对 & +0.583 [+0.350, +0.817]，96 对 & Cloud \\
+1712000020 & 100 & bet & 112 & 8 & -0.115 [-0.388, +0.159]，96 对 & -0.094 [-0.368, +0.180]，96 对 & Accord \\
+1712200046 & 100 & bet & 116 & 7 & +0.479 [+0.260, +0.698]，96 对 & +0.479 [+0.260, +0.698]，96 对 & Cloud \\
+1712200214 & 100 & bet & 109 & 1 & +0.260 [+0.093, +0.428]，96 对 & +0.260 [+0.093, +0.428]，96 对 & Cloud \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+案例区间用配对标准误的正态近似。末手领先补查预先按种子找前 12 个公开估计前二、Quint-HR 报价超过 Flex 两倍的真实局面，筛选和复核后的随机流分开。 末手追赶补查覆盖满足固定公开条件的全部 5 个状态，每态 96 对独立续跑。 在对五个状态的当前动作比较作 Bonferroni 校正后，未检出 Flex 明确领先的局面。
+续跑结果为 Flex 减 Quint-HR 的终局名次。上表使用独立续跑种子重新评估筛选的极端及近零局面。只展示真实可重放状态。报价标签本身不支持归因给某一路机制，模块因果证据看独立消融。
+
+\subsection{单次模块干预}
+
+只切换当前目标模块的决策，其余阶段都由原版 Quint-HR 继续。模块收益以移除模块后的名次减原版名次表示，正值表示该状态有利。首动分支继续重抽尚未发出的牌。未改变动作的状态只做重放确认。
+
+\begingroup\footnotesize
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.125000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.125000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.125000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.125000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.125000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.125000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.125000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.125000\linewidth-2\tabcolsep\relax}}
+\toprule
+模块 & 前缀种子 & 手数 & 原动作 & 移除后 & 续跑配对 & 名次收益 & 95\% CI \\
+\midrule
+\endhead
+Balance & 1710200002 & 97 & Surrender & Surrender & 0 & — & — \\
+Swerve & 1710300003 & 98 & Continue & Continue & 0 & — & — \\
+Budget & 1710800008 & 97 & 352 & 450 & 48 & -0.1042 & [-0.6042, 0.4167] \\
+Pursuit & 1711400014 & 98 & 17 & 1 & 48 & 0.0000 & [-0.3125, 0.3333] \\
+Protect & 1710000048 & 97 & 19 & 182 & 48 & 0.0625 & [-0.3125, 0.4375] \\
+Reach & 1712200070 & 97 & 318 & 4 & 48 & -0.6250 & [-1.3958, 0.1667] \\
+CloseRank & 1710800104 & 99 & Surrender & Continue & 48 & 0.0417 & [-0.4167, 0.5000] \\
+Reach & 1712200070 & 97 & 318 & 4 & 192 & -0.1927 & [-0.5417, 0.1615] \\
+Protect & 1710000048 & 97 & 19 & 182 & 192 & 0.0625 & [-0.1146, 0.2396] \\
+Budget & 1710800008 & 97 & 352 & 450 & 192 & -0.1042 & [-0.2552, 0.0417] \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+以上是选定状态的反事实，模块的总体收益使用独立 E8 汇总估计。
+\clearpage\section{实验图表}
+\begin{center}\includegraphics[width=.97\linewidth,height=.39\textheight,keepaspectratio]{../figures/01_paired_rank.pdf}\end{center}\begin{center}\includegraphics[width=.97\linewidth,height=.39\textheight,keepaspectratio]{../figures/02_rank_distribution.pdf}\end{center}
+\clearpage\begin{center}\includegraphics[width=.97\linewidth,height=.39\textheight,keepaspectratio]{../figures/03_direct_outcomes.pdf}\end{center}
+\clearpage\begin{center}\includegraphics[width=.97\linewidth,height=.76\textheight,keepaspectratio]{../figures/04_table_forest.pdf}\end{center}
+\clearpage\begin{center}\includegraphics[width=.97\linewidth,height=.76\textheight,keepaspectratio]{../figures/05_table_heatmap.pdf}\end{center}
+\clearpage\begin{center}\includegraphics[width=.97\linewidth,height=.39\textheight,keepaspectratio]{../figures/06_swiss_places.pdf}\end{center}\begin{center}\includegraphics[width=.97\linewidth,height=.39\textheight,keepaspectratio]{../figures/07_swiss_wins.pdf}\end{center}
+\clearpage\begin{center}\includegraphics[width=.97\linewidth,height=.39\textheight,keepaspectratio]{../figures/08_swiss_rounds.pdf}\end{center}\begin{center}\includegraphics[width=.97\linewidth,height=.39\textheight,keepaspectratio]{../figures/09_hand_cash.pdf}\end{center}
+\clearpage\begin{center}\includegraphics[width=.97\linewidth,height=.39\textheight,keepaspectratio]{../figures/10_hand_bet.pdf}\end{center}\begin{center}\includegraphics[width=.97\linewidth,height=.39\textheight,keepaspectratio]{../figures/11_tail_hands.pdf}\end{center}
+\clearpage\begin{center}\includegraphics[width=.97\linewidth,height=.39\textheight,keepaspectratio]{../figures/12_drawdown.pdf}\end{center}\begin{center}\includegraphics[width=.97\linewidth,height=.39\textheight,keepaspectratio]{../figures/13_trigger.pdf}\end{center}
+\clearpage\begin{center}\includegraphics[width=.97\linewidth,height=.39\textheight,keepaspectratio]{../figures/14_owner.pdf}\end{center}\begin{center}\includegraphics[width=.97\linewidth,height=.39\textheight,keepaspectratio]{../figures/15_disagreement.pdf}\end{center}
+\clearpage\begin{center}\includegraphics[width=.97\linewidth,height=.76\textheight,keepaspectratio]{../figures/16_ablation.pdf}\end{center}
+\clearpage\begin{center}\includegraphics[width=.97\linewidth,height=.39\textheight,keepaspectratio]{../figures/17_complexity.pdf}\end{center}\begin{center}\includegraphics[width=.97\linewidth,height=.39\textheight,keepaspectratio]{../figures/18_pareto.pdf}\end{center}
+\clearpage\begin{center}\includegraphics[width=.97\linewidth,height=.39\textheight,keepaspectratio]{../figures/19_convergence.pdf}\end{center}\begin{center}\includegraphics[width=.97\linewidth,height=.39\textheight,keepaspectratio]{../figures/20_number_ratios.pdf}\end{center}\end{document}

@@ -1,0 +1,9 @@
+sandbox/
+data/
+results/shards/
+logs/
+__pycache__/
+*.aux
+*.log
+*.out
+
